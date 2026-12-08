@@ -1,6 +1,8 @@
 /* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v1";
-var BASE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+var VERSAO = "vimad-v2";
+var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+/* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
+var API = /\/(pendencias|pedidos|resumo|historico|eventos|notificacao)(\/|$|\?)/;
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
@@ -17,6 +19,7 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET") return;
+  if (API.test(new URL(r.url).pathname)) return;   // rede direta, sem cache
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then(function (res) {
       var cp = res.clone(); caches.open(VERSAO).then(function (c) { c.put("./index.html", cp); });
