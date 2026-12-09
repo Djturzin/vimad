@@ -1794,4 +1794,36 @@ b.onclick=function(){
    return dl.save({filename:"index.html",data:out})}).then(function(){b.disabled=false;say("Salvo: index.html. Junto vão os outros arquivos da pasta instalar-tablet.")},function(){b.disabled=false;say("Download indisponível aqui.")})})}
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></body></html>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script><style id="alt">
+/* alturas adaptativas: o mapa e o 3D medem o espaco que sobra (JS define --mapH) */
+:root{--mapH:56vh}
+#svg,#v3{height:var(--mapH);min-height:0;max-height:none}
+@supports (height:1dvh){
+ :root{--mapH:56dvh}
+ .emap{max-height:min(52dvh,460px)}
+ #ftSec .ftmapw{max-height:52dvh}
+ .ped textarea{min-height:min(150px,22dvh)}
+ .imp textarea{min-height:min(130px,20dvh)}
+ .colr{max-height:calc(100dvh - 150px)}
+}
+@media (max-height:560px){.hint{display:none}.nav button{height:56px}}
+#vMap{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+#vMap>h1{flex:0 0 100%;font-size:22px;line-height:1.2;margin:4px 0 6px}
+#vMap>.sub{display:none}
+#vMap>.tabs{flex:0 0 auto;margin:0 0 8px}
+#vMap>#ftEntry{flex:1 1 auto;margin:0 0 8px}
+#vMap>#p2,#vMap>#p3{flex:0 0 100%;min-width:0}
+</style>
+<script>
+(function(){var last=0;
+function nav(){var n=document.querySelector(".nav");return n&&getComputedStyle(n).position==="fixed"?n.offsetHeight:0}
+function fit(){var box=document.querySelector("#p2:not([hidden]) .cv, #p3:not([hidden]) .cv");if(!box||!box.offsetParent)return;
+ var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,top=box.getBoundingClientRect().top+(window.pageYOffset||0),
+ h=Math.round(vh-nav()-top-10);h=Math.max(240,Math.min(h,Math.round(vh*.8)));
+ if(Math.abs(h-last)<2)return;last=h;document.documentElement.style.setProperty("--mapH",h+"px");window.dispatchEvent(new Event("resize"))}
+function later(){setTimeout(fit,60)}
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",function(){setTimeout(fit,250)});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",fit);
+document.addEventListener("click",later,true);window.addEventListener("load",function(){fit();setTimeout(fit,400)});
+setTimeout(fit,100)})();
+</script></body></html>
