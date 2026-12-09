@@ -1241,7 +1241,7 @@ function unmapSec(q,r){var wrap=h("div",{"class":"unm"}),tk=++unTk;
 var OCR={s:null,w:null,say:null};
 function ocrScript(){if(OCR.s)return OCR.s;OCR.s=new Promise(function(ok,no){if(window.Tesseract){ok(window.Tesseract);return}
  var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=function(){ok(window.Tesseract)};s.onerror=function(){OCR.s=null;no(new Error("offline"))};document.head.appendChild(s)});return OCR.s}
-function ocrWorker(){if(OCR.w)return OCR.w;OCR.w=ocrScript().then(function(T){return T.createWorker("eng",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int",logger:function(m){if(OCR.say&&m&&m.status==="recognizing text")OCR.say("Lendo a foto... "+Math.round((m.progress||0)*100)+"%")}})}).catch(function(e){OCR.w=null;throw e});return OCR.w}
+function ocrWorker(){if(OCR.w)return OCR.w;OCR.w=ocrScript().then(function(T){return T.createWorker("eng",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int",logger:function(m){if(!OCR.say||!m)return;if(m.status==="recognizing text")OCR.say("Lendo a foto... "+Math.round((m.progress||0)*100)+"%");else if(/^loading/.test(m.status||""))OCR.say("Baixando o leitor... "+Math.round((m.progress||0)*100)+"%")}})}).catch(function(e){OCR.w=null;throw e});return OCR.w}
 function ocrImg(file,cb){var u=URL.createObjectURL(file),im=new Image();
  im.onload=function(){var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));var g=c.getContext("2d");g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
   try{var d=g.getImageData(0,0,c.width,c.height),a=d.data,i,lo=255,hi=0,v;for(i=0;i<a.length;i+=4){v=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)|0;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
@@ -1264,8 +1264,8 @@ function photoBox(onPick,onText){var wrap=h("div",{"class":"foto"}),inp=h("input
  inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value="";if(!f)return;res.replaceChildren();msg.textContent="Preparando a foto...";
   catLoad(function(){if(!CAT.d){msg.textContent="O cadastro de produtos não está neste aparelho.";return}
    ocrImg(f,function(c){if(!c){msg.textContent="Não consegui abrir essa foto.";return}
-    function ocr(){msg.textContent=OCR.w?"Lendo a foto...":"Primeira vez: baixando o leitor de texto (uns 10 MB). Depois funciona sem internet.";OCR.say=function(t){msg.textContent=t};
-     ocrWorker().then(function(w){return w.recognize(c)}).then(function(r){var t=(r&&r.data&&r.data.text)||"";show(ocrCands(t),t,"")},function(){msg.textContent="Sem internet para baixar o leitor de texto. Conecte uma vez e tente de novo."})}
+    function ocr(){msg.textContent=OCR.w?"Lendo a foto...":"Primeira vez: baixando o leitor de texto (uns 4 MB). Depois funciona sem internet.";OCR.say=function(t){msg.textContent=t};
+     ocrWorker().then(function(w){return w.recognize(c)}).then(function(r){var t=(r&&r.data&&r.data.text)||"";show(ocrCands(t),t,"")},function(e){try{console.error(e)}catch(x){}msg.textContent=(navigator.onLine===false?"Sem internet para baixar o leitor de texto. Conecte uma vez e tente de novo.":"Não consegui ler a foto. Tente de novo com mais luz.")})}
     if(window.BarcodeDetector){try{new window.BarcodeDetector({formats:["ean_13","ean_8","upc_a","code_128","code_39"]}).detect(c).then(function(b){var v=b&&b[0]&&b[0].rawValue,l=v?catFind(v,4):[];if(l.length)show(l,v,"Li o código de barras "+v);else ocr()},ocr);return}catch(e){}}
     ocr()})})};
  wrap.appendChild(h("div",{"class":"btns"},[btn,inp]));wrap.appendChild(msg);wrap.appendChild(res);return wrap}
