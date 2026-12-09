@@ -1,6 +1,6 @@
 /* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
 var VERSAO = "vimad-v2";
-var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
 var API = /\/(pendencias|pedidos|resumo|historico|eventos|notificacao)(\/|$|\?)/;
 
