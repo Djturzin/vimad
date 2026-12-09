@@ -1,7 +1,9 @@
 ﻿/* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v4";
+var VERSAO = "vimad-v5";
 var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
+/* Leitor de texto das fotos (tesseract): cache proprio, sobrevive as atualizacoes do app. */
+var OCR = /jsdelivr\.net\/npm\/(tesseract|@tesseract)/;
 var API = /\/(pendencias|pedidos|resumo|historico|eventos|notificacao)(\/|$|\?)/;
 
 self.addEventListener("install", function (e) {
@@ -10,7 +12,7 @@ self.addEventListener("install", function (e) {
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== VERSAO; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== VERSAO && k !== "vimad-ocr"; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -29,7 +31,7 @@ self.addEventListener("fetch", function (e) {
   }
   e.respondWith(caches.match(r).then(function (hit) {
     return hit || fetch(r).then(function (res) {
-      if (res && (res.ok || res.type === "opaque")) { var cp = res.clone(); caches.open(VERSAO).then(function (c) { c.put(r, cp); }); }
+      if (res && (res.ok || res.type === "opaque")) { var cp = res.clone(); caches.open(OCR.test(r.url) ? "vimad-ocr" : VERSAO).then(function (c) { c.put(r, cp); }); }
       return res;
     });
   }));
