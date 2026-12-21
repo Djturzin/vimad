@@ -1,9 +1,9 @@
 ﻿/* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v6";
+var VERSAO = "vimad-v7";
 var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
 /* Leitor de texto das fotos (tesseract): cache proprio, sobrevive as atualizacoes do app. */
-var OCR = /jsdelivr\.net\/npm\/(tesseract|@tesseract)/;
+var OCR = /jsdelivr\.net\/npm\/(tesseract|@tesseract|@zxing)/;
 var API = /\/(pendencias|pedidos|resumo|historico|eventos|notificacao)(\/|$|\?)/;
 
 self.addEventListener("install", function (e) {
