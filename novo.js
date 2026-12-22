@@ -54,15 +54,15 @@
     ".n-mp{grid-area:mp;position:relative;min-height:0;overflow:hidden}",
     ".n-sc{position:absolute;inset:0;overflow:auto;display:flex;overscroll-behavior:contain;scrollbar-width:none}",
     ".n-sc::-webkit-scrollbar{display:none}.n-sc svg{margin:auto}",
-    ".n-zm{position:absolute;right:var(--gt);top:var(--s3)}",
+    ".n-zm{position:absolute;right:var(--gt);top:var(--s3);display:flex;gap:var(--s2)}",
     "#app .n-zm button{height:44px;padding:0 var(--s4);border:0;border-radius:22px;background:var(--w);font-weight:600;font-size:14px;line-height:20px;box-shadow:0 1px 2px #14201a1f,0 4px 12px #14201a14}",
-    "#app .n-zm button[hidden]{display:none}",
-    ".m-ch{fill:var(--w);stroke:#a9b6af;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}",
+    "#app .n-zm button[hidden]{display:none}#app .n-zm button[aria-pressed=true]{background:var(--g);color:#fff}",
+    ".m-ch{fill:var(--w);stroke:#7d8c84;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}",
     ".m-ob{fill:#eef1ef}.m-rm{fill:#f3f6f4}",
     ".m-tx{font:500 .32px var(--f);fill:#5f6d66;text-anchor:middle}",
     ".m-es{cursor:pointer}",
     ".m-es rect{fill:#d3e6da;stroke:none;transition:fill var(--d2) var(--eo)}",
-    ".m-es.vz rect{fill:#fff;stroke:#a9b6af;stroke-width:1px;vector-effect:non-scaling-stroke}",
+    ".m-es.vz rect{fill:#fff;stroke:#7d8c84;stroke-width:1px;vector-effect:non-scaling-stroke}",
     ".m-es text{font-family:var(--f);font-weight:700;fill:var(--g);text-anchor:middle;pointer-events:none}",
     ".m-es.vz text{font-weight:600;fill:#5f6d66}",
     ".m-es.rt rect{fill:var(--pl);stroke:none}.m-es.rt text{fill:#14201a}",
@@ -136,6 +136,12 @@
     ".n-lv>div{flex:1;min-width:0;align-self:center}",
     "#app .n-lv .n-it{min-height:48px;padding:var(--s2) 0}",
     ".n-lv .vz{color:var(--mut);font-size:14px;line-height:20px}",
+    "/* onde fica na estante, de frente */",
+    ".n-fr{display:flex;flex-direction:column;gap:var(--s1)}",
+    ".n-fr div{display:flex;align-items:center;gap:var(--s3);min-height:32px;padding:0 var(--s3);border-radius:var(--r1);background:var(--bg);color:var(--mut);font-size:14px;line-height:20px}",
+    ".n-fr b{width:16px;text-align:center;font-weight:600}",
+    ".n-fr .on{min-height:48px;background:var(--pl);color:#14201a;font-weight:600;font-size:16px}.n-fr .on b{font-size:20px;font-weight:700}",
+    ".n-un{font:700 20px/24px var(--f);font-variant-numeric:tabular-nums}",
     "/* campos */",
     ".n-st{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}",
     ".n-st>span:last-child{display:flex;align-items:center;gap:var(--s2)}",
@@ -144,7 +150,7 @@
     "#app .n-tx{width:100%;min-height:48px;border:1px solid var(--ct);border-radius:var(--r2);padding:var(--s2) var(--s4);background:var(--w)}",
     "#app textarea.n-tx{min-height:128px;padding:var(--s3) var(--s4)}",
     ".n-cam .svcam{margin:0;height:32dvh;min-height:176px;border-radius:var(--r3)}",
-    ".n-cam .scfr{border-width:2px;border-radius:var(--r1)}.n-cam .svst{left:16px;top:12px;right:16px;font-size:14px;line-height:20px}",
+    ".n-cam.sem .scfr{display:none}.n-cam.sem .svcam{height:auto;min-height:0;background:var(--redl)}.n-cam.sem video{display:none}.n-cam.sem .svst{position:static;padding:var(--s4);color:var(--red);font-weight:500;background:none;text-shadow:none}.n-cam .scfr{border-width:2px;border-radius:var(--r1)}.n-cam .svst{left:16px;top:12px;right:16px;font-size:14px;line-height:20px}",
     ".n-foto .btns{margin:0}#app .n-foto .btns>.btn:first-child{display:none!important}",
     "#app .n-foto .btn{min-height:48px;width:100%;margin:0;border:0;border-radius:var(--r2);background:var(--gl);color:var(--g);font-weight:600;display:flex;align-items:center;justify-content:center}",
     ".n-ps{margin:0;padding:0 0 0 var(--s6);display:flex;flex-direction:column;gap:var(--s1);font-variant-numeric:tabular-nums}",
@@ -207,6 +213,7 @@
   document.head.appendChild(css);
 
   var IC = {
+    mapa: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14",
     busca: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", lista: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
     bipar: "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8",
     mais: "M4 7h16M4 12h16M4 17h16", x: "M6 6l12 12M18 6L6 18", volta: "M15 5l-7 7 7 7", caixa: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", ok: "M5 13l4 4L19 7",
@@ -224,34 +231,45 @@
   function ender(o, l) { return A.short(o) + (l ? "-" + A.nv(o, l) : ""); }
   function pend(o) { return o.itens.some(function (i) { return !i.ok; }); }
   function ddia() {
-    /* hoje e atrasados; se nada tiver data, tudo o que falta */
-    var t = A.orders(), hj = t.filter(function (o) { var d = A.diaOff(o); return d === 0 || d === -1; });
-    return hj.length ? hj : t.filter(function (o) { return A.diaOff(o) === null; });
+    /* hoje, mais o que falta de atrasados e sem data; pronto de outro dia sai da lista */
+    var hj = new Date().toDateString();
+    return A.orders().filter(function (o) { var d = A.diaOff(o); return d === 0 || ((d === -1 || d === null) && (o.feito === hj || !pronto(o))); });
   }
+  function pronto(o) { return o.itens.length > 0 && o.itens.every(function (i) { return i.ok; }); }
+  function carimba() { A.orders().forEach(function (o) { if (!pronto(o)) delete o.feito; else if (!o.feito) o.feito = new Date().toDateString(); }); A.qsave(); }
+  function depois() { return A.orders().filter(function (o) { return A.diaOff(o) === 2; }); }
   function damanha() { return A.orders().filter(function (o) { return A.diaOff(o) === 1; }); }
-  function lista() { return S.dia === "m" ? damanha() : S.dia === "t" ? A.orders() : ddia(); }
+  function lista() { return S.dia === "m" ? damanha() : S.dia === "d" ? depois() : S.dia === "t" ? A.orders() : ddia(); }
   function grupos(l) {
     var d = A.routeData(l), g = [], sh = {};
-    Object.keys(d.gr).forEach(function (k) { var x = d.gr[k]; sh[x.m.o.id] = x.m.o; g.push({ o: x.m.o, l: x.m.l, refs: x.refs }); });
+    Object.keys(d.gr).forEach(function (k) { var x = d.gr[k]; sh[x.m.o.id] = x.m.o; g.push({ o: x.m.o, l: x.m.l, t: x.m.t, refs: x.refs }); });
     var ord = A.order(Object.keys(sh).map(function (i) { return sh[i]; })).map(function (o) { return o.id; });
     g.sort(function (a, b) { return ord.indexOf(a.o.id) - ord.indexOf(b.o.id) || b.l - a.l; });
     Object.keys(d.ms).forEach(function (k) { g.push({ o: null, refs: d.ms[k].refs }); });
     g.forEach(function (x) {
       x.nome = x.refs[0].it.nome; x.cod = x.refs[0].it.cod || x.refs[0].it.sku || "";
-      x.qtd = x.refs.reduce(function (a, r) { return a + (+r.it.qtd || 0); }, 0);
       x.ok = x.refs.every(function (r) { return r.it.ok; });
+      x.qtd = x.refs.reduce(function (a, r) { return a + (!x.ok && r.it.ok ? 0 : +r.it.qtd || 0); }, 0); /* só o que falta pegar */
     });
     return g;
   }
-  function marca(g, v) { g.refs.forEach(function (r) { r.it.ok = v; r.it.falta = 0; }); A.qsave(); selo(); }
+  /* devolve como desfazer, sem mexer no que já estava pego */
+  function marca(g, v) { var an = g.refs.map(function (r) { return [r.it, r.it.ok, r.it.falta]; }); g.refs.forEach(function (r) { r.it.ok = v; r.it.falta = 0; }); carimba(); selo(); return function () { an.forEach(function (x) { x[0].ok = x[1]; x[0].falta = x[2]; }); carimba(); selo(); }; }
   function omie(c) { var e = c && window.VEstoque ? window.VEstoque.get(c) : null; return e ? "Omie " + m2(e.disponivel) : ""; }
   function nomeN(o, l) { return "Estante " + A.short(o) + ", nível " + A.nv(o, l) + (l === 1 ? ", o de baixo" : l === (o.lv || 1) ? ", o de cima" : ""); }
   var ALI = "vimad-eans-v1";
   function alias() { try { return JSON.parse(localStorage.getItem(ALI)) || {}; } catch (e) { return {}; } }
+  /* mesma chave para unidade, caixa e etiqueta GS1 */
+  function chaveC(c) { return A.miolo(c) || A.an(c); }
+  var FAL = "vimad-eans-falta";
+  function faltam() { try { return JSON.parse(localStorage.getItem(FAL)) || {}; } catch (e) { return {}; } }
+  function anota(c, achou) { var f = faltam(), k = A.gtin(c) || String(c).trim(); if (achou) delete f[k]; else f[k] = (f[k] || 0) + 1; try { localStorage.setItem(FAL, JSON.stringify(f)); } catch (e) {} }
+  function esquece(c) { var a = alias(); delete a[chaveC(c)]; delete a[A.an(c)]; delete a[c]; try { localStorage.setItem(ALI, JSON.stringify(a)); } catch (e) {} aviso("Código esquecido."); }
   function doCodigo(c) {
-    var a = alias()[A.an(c)], L = A.catAll();
+    var z = alias(), a = z[chaveC(c)] || z[A.an(c)], L = A.catAll();
+    var r = A.scanLook(c); if (r.one) return { p: r.one, l: [] };
     if (a) { var f = L.filter(function (p) { return p.c === a || p.d === a; })[0]; if (f) return { p: f, l: [] }; }
-    var r = A.scanLook(c); return { p: r.one, l: r.list };
+    return { p: r.one, l: r.list };
   }
   function lugares(p) {
     var w = A.whereIs(p, p.c); if (w.length) return w;
@@ -259,19 +277,21 @@
   }
 
   /* ---------- estrutura ---------- */
-  var S = { v: "inicio", hist: [], on: null, alvo: null, pos: null, path: null, dia: "h", modo: "lugar", tudo: null, put: null };
-  var cam = null, app = h("div", { id: "app" }), busca, limpa, sc = h("div", { "class": "n-sc" }), titulo = h("h2"), corpo = h("div", { "class": "n-bd2" }), pe = h("div", { "class": "n-ft" }), bVolta, bTudo, bAlt, abas = {}, sl;
+  var S = { v: "inicio", hist: [], on: null, alvo: null, pos: null, path: null, dia: "h", modo: "lugar", tudo: null, put: null, nv: null, d3: localStorage.getItem("vimad-mapa-3d") === "1" };
+  var cam = null, app = h("div", { id: "app" }), busca, limpa, sc = h("div", { "class": "n-sc" }), titulo = h("h2"), corpo = h("div", { "class": "n-bd2" }), pe = h("div", { "class": "n-ft" }), bVolta, bTudo, b3d, bGira, bAlt, abas = {}, sl;
   busca = h("input", { type: "search", inputmode: "search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "Nome ou código", "aria-label": "Buscar produto" });
   limpa = h("button", { type: "button", "aria-label": "Limpar busca", hidden: "", onclick: function () { busca.value = ""; limpa.hidden = true; ir("inicio"); } }, [ic("x", 20)]);
   bTudo = h("button", { type: "button", onclick: function () { S.tudo = !S.tudo; mapa(); foca(); } });
+  b3d = h("button", { type: "button", text: "3D", "aria-label": "Mapa em 3D", onclick: function () { S.d3 = !S.d3; try { localStorage.setItem("vimad-mapa-3d", S.d3 ? "1" : "0"); } catch (e) {} mapa(); foca(true); } });
+  bGira = h("button", { type: "button", text: "Girar", "aria-label": "Girar o mapa", onclick: function () { window.V3.gira(); } });
   bVolta = h("button", { "class": "n-ib", type: "button", "aria-label": "Voltar", onclick: function () { volta(); } }, [ic("volta")]);
   bAlt = h("button", { "class": "n-ib n-tg", type: "button", "aria-label": "Mostrar mais mapa ou mais painel", onclick: function () { tam(app.classList.contains("p-min") ? "half" : app.classList.contains("p-full") ? "half" : "min"); setTimeout(function () { mapa(); foca(); }, 30); } }, [ic("cima")]);
   function aba(id, nome, icone, fn) { return (abas[id] = h("button", { type: "button", onclick: fn }, [ic(icone, 26), nome])); }
   app.appendChild(h("header", null, [h("div", { "class": "n-logo", text: "VIMAD" }), h("div", { "class": "n-bus" }, [ic("busca"), busca, limpa])]));
-  app.appendChild(h("div", { "class": "n-mp" }, [sc, h("div", { "class": "n-zm" }, [bTudo])]));
+  app.appendChild(h("div", { "class": "n-mp" }, [sc, h("div", { "class": "n-zm" }, [bGira, bTudo, b3d])]));
   app.appendChild(h("section", { "class": "n-pn", "aria-label": "Painel" }, [h("div", { "class": "n-hd" }, [bVolta, titulo, bAlt]), corpo, pe]));
   app.appendChild(h("nav", { "aria-label": "Menu" }, [
-    aba("inicio", "Mapa", "busca", function () { busca.value = ""; limpa.hidden = true; ir("inicio"); }), aba("separar", "Separar", "lista", function () { ir("separar"); }),
+    aba("inicio", "Mapa", "mapa", function () { busca.value = ""; limpa.hidden = true; ir("inicio"); }), aba("separar", "Separar", "lista", function () { ir("separar"); }),
     aba("bipar", "Bipar", "bipar", function () { ir("bipar"); }), aba("mais", "Mais", "mais", function () { ir("mais"); })]));
   sl = h("span", { "class": "n-bd", hidden: "" }); abas.separar.appendChild(sl);
   document.body.appendChild(app);
@@ -304,6 +324,16 @@
     function R(o) { var a = V.P(o.x, o.y), b = V.P(o.x + o.w, o.y + o.h); return { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), w: Math.max(0.1, Math.abs(a[0] - b[0])), h: Math.max(0.1, Math.abs(a[1] - b[1])) }; }
     V.R = R;
     var vw = dt ? L : W, vh = dt ? W : L;
+    var rota = {};
+    if (S.v === "separar" || S.v === "guia") grupos(lista()).forEach(function (x) { if (x.o && !x.ok) (rota[x.o.id] = rota[x.o.id] || {})[x.l] = 1; });
+    b3d.setAttribute("aria-pressed", S.d3 ? "true" : "false"); bGira.hidden = !S.d3;
+    if (S.d3 && window.V3) {
+      cancelAnimationFrame(rf); bTudo.hidden = false; bTudo.textContent = S.tudo ? "Aproximar" : "Ver tudo";
+      var ob = s.objs.filter(function (o) { return o.t !== "estante" && o.t !== "rotulo" && o.t !== "foto" && o.t !== "porta" && o.x >= -2 && o.n !== "Entrada"; });
+      window.V3.mostra(sc, { est: es, chao: s.outline, salas: ob.filter(function (o) { return o.t === "area" || o.t === "sala"; }), obs: ob.filter(function (o) { return o.t !== "area" && o.t !== "sala"; }), gate: A.GATE, on: S.on, nv: S.nv, rota: rota, path: S.path, tudo: S.tudo, deitado: dt, sol: raiz.classList.contains("sol"), nome: A.short, nvn: A.nv, toque: tocou });
+      return;
+    }
+    if (window.V3) window.V3.para();
     var g = sv("svg", { viewBox: "0 0 " + vw + " " + vh, width: Math.floor(vw * k), height: Math.floor(vh * k), role: "group", "aria-label": "Mapa do depósito" });
     sv("path", { d: "M" + s.outline.map(function (p) { return V.P(p[0], p[1]).join(" "); }).join("L") + "Z", "class": "m-ch" }, g);
     s.objs.forEach(function (o) {
@@ -313,13 +343,12 @@
       sv("rect", { x: r.x, y: r.y, width: r.w, height: r.h, rx: 0.08, "class": sala ? "m-rm" : "m-ob" }, g);
       if (sala && r.w > 1.5) { var t = sv("text", { x: r.x + r.w / 2, y: r.y + r.h / 2 + 0.1, "class": "m-tx" }, g); t.textContent = o.n; if (r.w < o.n.length * 0.2) t.setAttribute("transform", "rotate(-90 " + (r.x + r.w / 2) + " " + (r.y + r.h / 2) + ")"); }
     });
-    var rota = {};
-    if (S.v === "separar" || S.v === "guia") grupos(lista()).forEach(function (x) { if (x.o && !x.ok) rota[x.o.id] = 1; });
     es.forEach(function (o) {
       var r = R(o), c = A.short(o), cheio = (o.prod || []).some(function (a) { return a && a.length; }), on = S.on === o.id;
       var e = sv("g", { "class": "m-es" + (cheio ? "" : " vz") + (rota[o.id] ? " rt" : "") + (on ? " on" : ""), role: "button", "aria-label": o.n }, g);
       sv("rect", { x: r.x + 0.02, y: r.y + 0.02, width: r.w - 0.04, height: r.h - 0.04, rx: 0.1 }, e);
-      var fs = Math.min(0.46, r.h * 0.8, r.w / (c.length * 0.8)), t = sv("text", { x: r.x + r.w / 2, y: r.y + r.h / 2 + fs * 0.36, "font-size": fs }, e);
+      var pe1 = r.h > r.w * 1.3, lg = pe1 ? r.h : r.w, cu = pe1 ? r.w : r.h, fs = Math.min(0.46, cu * 0.8, lg / (c.length * 0.72)), mx = r.x + r.w / 2, my = r.y + r.h / 2, t = sv("text", { x: mx, y: my + fs * 0.36, "font-size": fs }, e);
+      if (pe1 && r.w < c.length * 0.32) t.setAttribute("transform", "rotate(-90 " + mx + " " + my + ")"); else if (pe1) t.setAttribute("font-size", Math.min(0.46, r.w / (c.length * 0.72)));
       t.textContent = c;
     });
     if (S.path) {
@@ -338,7 +367,8 @@
     sc.replaceChildren(g); bTudo.textContent = S.tudo ? "Aproximar" : "Ver tudo"; bTudo.hidden = Math.abs(fit - perto) < 2;
   }
   function rolaPara(x, y) { var p = V.P(x, y), g = sc.firstChild; if (!g) return; sc.scrollTo({ left: p[0] * V.k - sc.clientWidth / 2, top: p[1] * V.k - sc.clientHeight / 2 + (largo() ? 0 : 10), behavior: "auto" }); }
-  function foca() {
+  function foca(ja) {
+    if (S.d3 && window.V3) { window.V3.foca(ja === true); return; }
     var o = S.on && estantes().filter(function (e) { return e.id === S.on; })[0];
     if (S.path && S.path.length) { var f = S.path[S.path.length - 1], i = S.path[0]; if (Math.hypot(f[0] - i[0], f[1] - i[1]) * V.k < Math.max(sc.clientWidth, sc.clientHeight) * 0.8) rolaPara((f[0] + i[0]) / 2, (f[1] + i[1]) / 2); else rolaPara(f[0], f[1]); }
     else if (o) rolaPara(o.x + o.w / 2, o.y + o.h / 2); else rolaPara(A.GATE.x, A.GATE.y);
@@ -350,10 +380,10 @@
     var T = L[L.length - 1], dur = Math.max(1600, T * 260), t0 = performance.now(), calmo = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
     (function q(n) {
       if (!S.path || S.path !== p || !V.me) return;
-      var d = calmo ? 0 : ((n - t0) % (dur + 900)) / dur * T; d = Math.max(0, Math.min(T, d));
+      var d = calmo ? T : Math.max(0, Math.min(T, (n - t0) / dur * T));
       for (i = 1; i < p.length - 1 && L[i] < d; i++);
       var f = L[i] > L[i - 1] ? (d - L[i - 1]) / (L[i] - L[i - 1]) : 0, a = p[i - 1], b = p[i] || a, c = V.P(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
-      V.me.setAttribute("cx", c[0]); V.me.setAttribute("cy", c[1]); if (!calmo) rf = requestAnimationFrame(q);
+      V.me.setAttribute("cx", c[0]); V.me.setAttribute("cy", c[1]); if (d < T) rf = requestAnimationFrame(q);
     })(t0);
   }
   function tocou(o) { if (S.put && S.v === "guardar") { S.put.o = o; S.put.l = null; ir("guardar", null, true); } else ir("estante", { o: o }); }
@@ -363,11 +393,12 @@
   function para() { if (cam) { cam.stop(); cam = null; } }
   function ir(v, d, troca) {
     para(); if (tE) { tE.remove(); tE = null; } if (!troca && atual && v !== "inicio") S.hist.push(atual); if (v === "inicio") { S.hist = []; S.put = null; }
-    atual = { v: v, d: d || {} }; S.v = v; S.on = null; S.path = null; pe.replaceChildren(); corpo.replaceChildren(); corpo.scrollTop = 0;
+    atual = { v: v, d: d || {} }; S.v = v; S.on = null; S.nv = null; S.path = null; pe.replaceChildren();
+    if (v === "busca") { if (busca.value.trim() !== d.q) busca.value = d.q; } else busca.value = ""; limpa.hidden = !busca.value; corpo.replaceChildren(); corpo.scrollTop = 0;
     var r = TELAS[v](atual.d) || {};
     titulo.replaceChildren(document.createTextNode(r.t || "")); if (r.s) titulo.appendChild(h("small", { text: r.s }));
     bVolta.hidden = v === "inicio"; tam(r.tam || "half");
-    var g = { inicio: "inicio", separar: "separar", guia: "separar", bipar: "bipar", mais: "mais", importar: "mais" }[v] || "inicio";
+    var g = { inicio: "inicio", separar: "separar", guia: "separar", bipar: "bipar", mais: "mais", importar: "mais", codigos: "mais" }[v] || "inicio";
     Object.keys(abas).forEach(function (k) { abas[k].setAttribute("aria-current", k === g ? "true" : "false"); });
     selo(); mapa(); foca();
   }
@@ -403,34 +434,43 @@
   };
   function linhaItem(x) { var p = VM.pp(x.t); return linha(x.o, x.l, p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]), function () { ir("produto", { p: { d: p.nome, c: p.cod }, x: x }); }); }
 
+  function caminho(o) { var r = G._caminho(A.S(), S.pos && S.v === "guia" ? S.pos : [A.GATE.x, A.GATE.y - 0.2], o), m = 0; for (var i = 1; i < r.p.length; i++) m += Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]); return { p: r.p, ok: r.ok, m: Math.max(1, Math.round(m)) }; }
+  function pos(l, n) { return n < 2 ? "" : l === n ? "em cima" : l === 1 ? "embaixo" : ""; }
+  /* a estante vista de frente, com o nível certo em amarelo */
+  function frente(o, l) {
+    var n = Math.max(1, o.lv || 1), f = h("div", { "class": "n-fr", role: "img", "aria-label": nomeN(o, l) });
+    for (var i = n; i >= 1; i--) f.appendChild(h("div", { "class": i === l ? "on" : "" }, [h("b", { text: A.nv(o, i) }), h("span", { text: i === l ? "Está aqui" + (pos(i, n) ? ", " + pos(i, n) : "") : pos(i, n) })]));
+    return f;
+  }
   TELAS.produto = function (d) {
-    var p = d.p, w = d.x ? [d.x] : lugares(p), x = w[0];
+    var p = d.p, w = lugares(p), x = w[0];
+    if (d.x && d.x.o.prod && (d.x.o.prod[d.x.l - 1] || []).indexOf(d.x.t) >= 0) { x = d.x; w = [x].concat(w.filter(function (y) { return !(y.o.id === x.o.id && y.l === x.l && y.t === x.t); })); }
     if (!x) {
       corpo.appendChild(h("p", { "class": "n-al", text: "Ainda não tem lugar no mapa. Se achou o produto, guarde aqui e da próxima vez o app mostra onde está." }));
       corpo.appendChild(h("p", { "class": "n-mt", text: junta([p.c ? "Código " + p.c : "", omie(p.c)]) }));
       pe.appendChild(bt("Definir o lugar", function () { S.put = { p: p }; ir("guardar"); }, "pri"));
       return { t: p.d };
     }
-    S.on = x.o.id; var i = VM.pp(x.t);
-    corpo.appendChild(h("div", { "class": "n-pl xl", text: ender(x.o, x.l) }));
-    corpo.appendChild(h("p", { text: nomeN(x.o, x.l) }));
+    S.on = x.o.id; S.nv = x.l; var i = VM.pp(x.t), c = caminho(x.o); S.path = c.p;
+    corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(x.o, x.l) }), h("p", { "class": "n-mt", text: "uns " + c.m + " m da entrada" })]));
     var inf = junta([i.cod ? "Código " + i.cod : "", VM.ql(i), omie(i.cod)]); if (inf) corpo.appendChild(h("p", { "class": "n-mt", text: inf }));
+    corpo.appendChild(frente(x.o, x.l));
     if (w.length > 1) { corpo.appendChild(h("p", { "class": "n-h", text: "Também está em" })); var ls = h("div", { "class": "n-ls" }); w.slice(1).forEach(function (y) { ls.appendChild(linhaItem(y)); }); corpo.appendChild(ls); }
-    pe.appendChild(bt("Ver estante", function () { ir("estante", { o: x.o, l: x.l }); }));
-    pe.appendChild(bt("Me levar até lá", function () { ir("guia", { o: x.o, l: x.l, nome: i.nome }); }, "pri"));
+    pe.appendChild(bt("Quantidade", function () { ir("editar", { o: x.o, l: x.l, t: x.t }); }));
+    pe.appendChild(bt("Ver estante", function () { ir("estante", { o: x.o, l: x.l }); }, "pri"));
     return { t: i.nome };
   };
 
   TELAS.estante = function (d) {
-    var o = d.o, n = Math.max(1, o.lv || 1), rk = h("div", { "class": "n-rk" }), tot = 0; S.on = o.id;
+    var o = d.o, n = Math.max(1, o.lv || 1), rk = h("div", { "class": "n-rk" }), tot = 0; S.on = o.id; S.nv = d.l || null;
     for (var l = n; l >= 1; l--) (function (l) {
       var a = (o.prod && o.prod[l - 1]) || [], c = h("div"); tot += a.length;
-      a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [h("span", { "class": "t" }, [p.nome, h("small", { text: junta([p.cod, VM.ql(p), omie(p.cod)]) || "Sem quantidade" })]), ic("lapis", 18)])); });
+      a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [h("span", { "class": "t" }, [p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]) ? h("small", { text: junta([p.cod, VM.ql(p), omie(p.cod)]) }) : null]), ic("lapis", 18)])); });
       if (!a.length) c.appendChild(h("div", { "class": "vz", text: "Vazio" }));
       rk.appendChild(h("div", { "class": "n-lv" + (d.l === l ? " on" : "") }, [h("b", { text: A.nv(o, l) }), c]));
     })(l);
     corpo.appendChild(rk);
-    pe.appendChild(bt("Me levar", function () { ir("guia", { o: o, l: d.l || null, nome: "" }); }));
+    if (d.l) setTimeout(function () { var e = rk.querySelector(".on"); if (e && atual.d === d) corpo.scrollTop = Math.max(0, e.offsetTop - corpo.offsetTop - 8); }, 40);
     pe.appendChild(bt("Guardar aqui", function () { S.put = { o: o, l: d.l || null }; ir("guardar"); }, "pri"));
     return { t: "Estante " + A.short(o), s: tot ? pl(tot, "produto", "produtos") + " em " + pl(n, "nível", "níveis") : "Nada mapeado ainda", tam: "half" };
   };
@@ -441,17 +481,17 @@
     i.oninput = function () { var x = i.value.replace(/\D/g, ""); muda(x === "" ? null : +x); };
     return h("div", { "class": "n-st" }, [h("span", { text: t }), h("span", null, [h("button", { type: "button", "aria-label": "Menos " + t, text: "−", onclick: function () { p((parseInt(i.value, 10) || 0) - 1); } }), i, h("button", { type: "button", "aria-label": "Mais " + t, text: "+", onclick: function () { p((parseInt(i.value, 10) || 0) + 1); } })])]);
   }
-  function qtds(q) { return [passador("Caixas", q.cx, function (v) { q.cx = v; }), passador("Unidades por caixa", q.upc, function (v) { q.upc = v; }), passador("Unidades soltas", q.sol, function (v) { q.sol = v; })]; }
+  function qtds(q, mudou) { return [["Caixas", "cx"], ["Unidades por caixa", "upc"], ["Unidades soltas", "sol"]].map(function (x) { return passador(x[0], q[x[1]], function (v) { q[x[1]] = v; if (mudou) mudou(); }); }); }
   function poe(o, l, t, em) { if (!o.prod) o.prod = []; while (o.prod.length < l) o.prod.push([]); var a = o.prod[l - 1] || (o.prod[l - 1] = []); if (em == null) a.push(t); else a.splice(em, 0, t); }
   function tira(o, l, t) { var a = o.prod[l - 1], i = a.indexOf(t); if (i >= 0) a.splice(i, 1); return i; }
 
   TELAS.editar = function (d) {
-    var p = VM.pp(d.t); S.on = d.o.id;
+    var p = VM.pp(d.t); S.on = d.o.id; S.nv = d.l;
     qtds(p).forEach(function (e) { corpo.appendChild(e); });
     if (omie(p.cod)) corpo.appendChild(h("p", { "class": "n-mt", text: "No " + omie(p.cod) + " unidades" }));
     corpo.appendChild(bt("Mudar de lugar", function () { S.put = { p: { d: p.nome, c: p.cod }, cx: p.cx, upc: p.upc, sol: p.sol, de: d }; ir("guardar"); }));
     corpo.appendChild(bt("Tirar desta estante", function () { var i = tira(d.o, d.l, d.t); VM.save(); volta(); aviso("Tirado da " + ender(d.o, d.l) + ".", function () { poe(d.o, d.l, d.t, i); VM.save(); ir("estante", { o: d.o, l: d.l }, true); }); }, "red"));
-    pe.appendChild(bt("Salvar", function () { var i = tira(d.o, d.l, d.t); poe(d.o, d.l, VM.fp({ nome: p.nome, cod: p.cod, cx: p.cx, upc: p.upc, sol: p.sol }), i); VM.save(); volta(); aviso("Quantidade salva."); }, "pri"));
+    pe.appendChild(bt("Salvar", function () { var i = tira(d.o, d.l, d.t), nt = VM.fp({ nome: p.nome, cod: p.cod, cx: p.cx, upc: p.upc, sol: p.sol }), an = S.hist[S.hist.length - 1]; poe(d.o, d.l, nt, i < 0 ? null : i); VM.save(); if (an && an.d.x && an.d.x.t === d.t) an.d.x.t = nt; d.t = nt; volta(); aviso("Quantidade salva."); }, "pri"));
     return { t: p.nome, s: junta([ender(d.o, d.l), p.cod]) };
   };
 
@@ -471,23 +511,25 @@
       corpo.appendChild(bt("Bipar a etiqueta da estante", function () { corpo.replaceChildren(); tam("full"); camera(function (c) { var x = A.locFrom(c); if (x) { u.o = x.o; u.l = x.l; ir("guardar", null, true); } else aviso("Essa etiqueta não é de estante."); }); }));
       return { t: "Em qual estante?", s: u.p.d };
     }
-    S.on = u.o.id;
+    S.on = u.o.id; S.nv = u.l || null;
     if (!u.l) {
       var rk = h("div", { "class": "n-rk" }), n = Math.max(1, u.o.lv || 1);
-      for (var l = n; l >= 1; l--) (function (l) { var a = (u.o.prod && u.o.prod[l - 1]) || []; rk.appendChild(h("button", { "class": "n-lv", type: "button", "aria-label": "Nível " + A.nv(u.o, l), onclick: function () { u.l = l; ir("guardar", null, true); } }, [h("b", { text: A.nv(u.o, l) }), h("div", { "class": "vz" }, [h("span", { text: a.length ? a.map(function (t) { return VM.pp(t).nome; }).join(", ") : "Vazio" })])])); })(l);
+      for (var l = n; l >= 1; l--) (function (l) { var a = (u.o.prod && u.o.prod[l - 1]) || []; rk.appendChild(h("button", { "class": "n-lv", type: "button", "aria-label": "Nível " + A.nv(u.o, l), onclick: function () { u.l = l; ir("guardar", null, true); } }, [h("b", { text: A.nv(u.o, l) }), h("div", { "class": "vz" }, [pos(l, n) ? h("b", { text: pos(l, n) === "em cima" ? "Em cima. " : "Embaixo. " }) : null, a.length ? a.map(function (t) { return VM.pp(t).nome; }).join(", ") : "Vazio"])])); })(l);
       corpo.appendChild(rk); pe.appendChild(bt("Trocar estante", function () { u.o = null; ir("guardar", null, true); }));
-      return { t: "Em qual altura?", s: "Estante " + A.short(u.o) + ", vista de frente" };
+      return { t: "Em qual nível?", s: "Estante " + A.short(u.o) + ". " + u.p.d };
     }
     corpo.appendChild(h("div", { "class": "n-pl xl", text: ender(u.o, u.l) }));
-    qtds(u).forEach(function (e) { corpo.appendChild(e); });
-    pe.appendChild(bt("Trocar altura", function () { u.l = null; ir("guardar", null, true); }));
+    var som = h("p", { "class": "n-un", "aria-live": "polite" });
+    function soma() { var q = (u.cx || 0) * (u.upc || 0) + (u.sol || 0); som.textContent = u.cx && u.upc == null ? "Falta dizer quantas vêm em cada caixa" : q ? "Total: " + pl(q, "unidade", "unidades") : "Pode guardar sem contar"; som.className = q && !(u.cx && u.upc == null) ? "n-un" : "n-mt"; }
+    qtds(u, soma).forEach(function (e) { corpo.appendChild(e); }); corpo.appendChild(som); soma();
+    pe.appendChild(bt("Trocar nível", function () { u.l = null; ir("guardar", null, true); }));
     pe.appendChild(bt("Guardar", function () {
       var ant = JSON.stringify(u.o.prod || []), de = u.de, antD = de ? JSON.stringify(de.o.prod) : null;
       if (de) tira(de.o, de.l, de.t);
-      var a = (u.o.prod && u.o.prod[u.l - 1]) || [], igual = a.filter(function (t) { var q = VM.pp(t); return u.p.c ? A.an(q.cod) === A.an(u.p.c) : q.nome === u.p.d; })[0], q = { nome: u.p.d, cod: u.p.c || "", cx: u.cx, upc: u.upc, sol: u.sol };
+      var a = (u.o.prod && u.o.prod[u.l - 1]) || [], igual = a.filter(function (t) { var q = VM.pp(t); if (u.cx && q.cx && u.upc != null && q.upc != null && u.upc !== q.upc) return false; return u.p.c ? A.an(q.cod) === A.an(u.p.c) : q.nome === u.p.d; })[0], q = { nome: u.p.d, cod: u.p.c || "", cx: u.cx, upc: u.upc, sol: u.sol };
       if (igual) { var v = VM.pp(igual); q.cx = v.cx == null && u.cx == null ? null : (v.cx || 0) + (u.cx || 0); q.sol = (v.sol || 0) + (u.sol || 0) || null; if (q.upc == null) q.upc = v.upc; tira(u.o, u.l, igual); }
       poe(u.o, u.l, VM.fp(q)); VM.save(); A.beep();
-      var o = u.o, l = u.l; S.put = null; S.hist = []; ir("estante", { o: o, l: l }, true);
+      var o = u.o, l = u.l, sep = u.sep; S.put = null; S.hist = []; if (sep) ir("separar", null, true); else ir("estante", { o: o, l: l }, true);
       aviso((igual ? "Somado em " : "Guardado em ") + ender(o, l) + ".", function () { if (de) de.o.prod = JSON.parse(antD); if (!de || de.o !== o) o.prod = JSON.parse(ant); VM.save(); ir("estante", { o: o, l: l }, true); });
     }, "pri"));
     return { t: "Quantas caixas?", s: u.p.d };
@@ -495,33 +537,35 @@
 
   /* câmera e busca manual juntas */
   function camera(fn) {
-    var c = h("div", { "class": "svcam" }); corpo.insertBefore(h("div", { "class": "n-cam" }, [c]), corpo.firstChild); cam = A.camStart(c, function (x) { A.beep(); fn(x); });
+    var c = h("div", { "class": "svcam" }), cx = h("div", { "class": "n-cam" }, [c]); corpo.insertBefore(cx, corpo.firstChild); cam = A.camStart(c, function (x) { A.beep(); fn(x); });
+    var m = c.querySelector(".svst"), ve = function () { cx.classList.toggle("sem", /bloqueada|Não achei câmera|não libera|Não consegui|Sem internet/.test(m.textContent)); }; if (m) { new MutationObserver(ve).observe(m, { childList: true, characterData: true, subtree: true }); ve(); }
   }
-  function acharOuBipar(pega) {
+  function acharOuBipar(pega, lido) {
     var out = h("div", { "class": "n-ls" }), i = h("input", { "class": "n-tx", type: "search", placeholder: "Ou digite o nome ou o código", "aria-label": "Nome ou código do produto", autocomplete: "off" }), t = 0;
-    function mostra(l) { out.replaceChildren(); l.forEach(function (p) { var w = lugares(p)[0]; out.appendChild(linha(w && w.o, w && w.l, p.d, p.c, function () { pega(p); })); }); }
+    function mostra(l, dica) { out.replaceChildren(); if (dica) out.appendChild(h("p", { "class": "n-mt", text: dica })); l.forEach(function (p) { var w = lugares(p)[0]; out.appendChild(linha(w && w.o, w && w.l, p.d, p.c, function () { pega(p); })); }); }
     function codigo(c) {
       A.catLoad(function () {
         var x = A.locFrom(c); if (x) { ir("estante", { o: x.o, l: x.l }); return; }
-        var r = doCodigo(c); if (r.p) { pega(r.p); return; }
-        out.replaceChildren(h("p", { "class": "n-al", text: "O código " + c + " não está no cadastro. Digite o nome do produto acima e toque nele: o app aprende esse código." }));
-        i.dataset.novo = c;
+        var r = doCodigo(c); delete i.dataset.novo; if (r.p) { pega(r.p); return; }
+        if (r.l && r.l.length) { i.dataset.novo = c; mostra(r.l, "Qual destes é o " + c + "? Toque no certo e o app lembra. Se não for nenhum, digite o nome acima."); return; }
+        anota(c); i.dataset.novo = c;
+        out.replaceChildren(h("p", { "class": "n-al", text: "O código " + c + " não está no cadastro do Omie. Digite o nome do produto acima e toque nele: o app aprende esse código." })); i.focus();
       });
     }
-    var ped = pega; pega = function (p) { if (i.dataset.novo) { var a = alias(); a[A.an(i.dataset.novo)] = p.c || p.d; try { localStorage.setItem(ALI, JSON.stringify(a)); } catch (e) {} } ped(p); };
+    var ped = pega; pega = function (p) { if (i.dataset.novo) { var a = alias(); a[chaveC(i.dataset.novo)] = p.c || p.d; try { localStorage.setItem(ALI, JSON.stringify(a)); } catch (e) {} var cn = i.dataset.novo; anota(cn, true); delete i.dataset.novo; ped(p); aviso("Código aprendido para este produto.", function () { esquece(cn); }); return; } ped(p); };
     i.oninput = function () { clearTimeout(t); t = setTimeout(function () { var q = i.value.trim(); if (q.length < 2) { out.replaceChildren(); return; } A.catLoad(function () { mostra(A.catFind(q, 8)); }); }, 120); };
     i.onkeydown = function (e) { if (e.key === "Enter" && /^(\d{6,}|VM\/.+)$/i.test(i.value.trim())) { var c = i.value.trim(); i.value = ""; codigo(c); } };
     corpo.appendChild(i); corpo.appendChild(out);
     if (A.photoBox) corpo.appendChild(h("div", { "class": "n-foto" }, [A.photoBox(function (p) { pega(p); })]));
-    camera(codigo);
+    camera(codigo); if (lido) codigo(lido);
   }
-  TELAS.bipar = function () { acharOuBipar(function (p) { ir("produto", { p: p }); }); return { t: "Aponte para o código", tam: "full" }; };
+  TELAS.bipar = function (d) { acharOuBipar(function (p) { ir("produto", { p: p }); }, d.c); return { t: "Aponte para o código", tam: "full" }; };
 
   TELAS.separar = function () {
-    var am = damanha(), seg = h("div", { "class": "n-sg", role: "group", "aria-label": "Qual dia" });
-    if (S.dia === "m" && !am.length) S.dia = "h";
+    var am = damanha(), dp = depois(), seg = h("div", { "class": "n-sg", role: "group", "aria-label": "Qual dia" });
+    if ((S.dia === "m" && !am.length) || (S.dia === "d" && !dp.length)) S.dia = "h";
     var L = lista(), g = grupos(L), ok = g.filter(function (x) { return x.ok; }).length;
-    if (am.length) { [["h", "Hoje"], ["m", "Amanhã (" + am.length + ")"]].forEach(function (x) { seg.appendChild(h("button", { type: "button", "aria-pressed": S.dia === x[0] ? "true" : "false", text: x[1], onclick: function () { S.dia = x[0]; ir("separar", null, true); } })); }); corpo.appendChild(seg); }
+    if (am.length || dp.length) { [["h", "Hoje"], am.length ? ["m", "Amanhã (" + am.length + ")"] : null, dp.length ? ["d", "Depois (" + dp.length + ")"] : null].filter(Boolean).forEach(function (x) { seg.appendChild(h("button", { type: "button", "aria-pressed": S.dia === x[0] ? "true" : "false", text: x[1], onclick: function () { S.dia = x[0]; ir("separar", null, true); } })); }); corpo.appendChild(seg); }
     if (!g.length) {
       corpo.appendChild(h("p", { "class": "n-mt", text: "Nenhum pedido para separar. Traga a lista do Mercado Livre." }));
       pe.appendChild(bt("Trazer pedidos", function () { ir("importar"); }, "pri")); return { t: "Separar pedidos" };
@@ -531,52 +575,52 @@
     corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pr", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": g.length, "aria-valuenow": ok, "aria-label": "Produtos separados" }, [bar]), h("button", { "class": "n-lk", type: "button", text: ped ? "Ver por estante" : "Ver por pedido", onclick: function () { S.modo = ped ? "lugar" : "pedido"; ir("separar", null, true); } })]));
     var ls = h("div", { "class": "n-ls" }), top = function () { var y = corpo.scrollTop; ir("separar", null, true); corpo.scrollTop = y; };
     function item(o, l, nome, sub, qtd, feito, muda, abre) {
-      return h("div", { "class": "n-it" + (feito ? " ok" : "") }, [h("button", { "class": "n-pl" + (o ? "" : " no"), type: "button", style: "border:0", "aria-label": o ? "Ver " + ender(o, l) + " no mapa" : "Definir lugar", text: o ? ender(o, l) : "Definir", onclick: abre }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null]), h("span", { "class": "n-qt", text: qtd }), h("button", { "class": "n-ck", type: "button", role: "checkbox", "aria-checked": feito ? "true" : "false", "aria-label": "Peguei " + nome, onclick: muda }, [ic("ok", 28)])]);
+      return h("div", { "class": "n-it" + (feito ? " ok" : "") }, [h("button", { "class": "n-pl" + (o ? "" : " no"), type: "button", style: "border:0", "aria-label": o ? "Ver " + ender(o, l) + " no mapa" : "Definir lugar", text: o ? ender(o, l) : "Definir lugar", onclick: abre }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null]), h("span", { "class": "n-qt", text: qtd }), h("button", { "class": "n-ck", type: "button", role: "checkbox", "aria-checked": feito ? "true" : "false", "aria-label": "Peguei " + nome, onclick: muda }, [ic("ok", 28)])]);
     }
+    if (S.modo === "lugar") g = g.filter(function (x) { return !x.ok; }).concat(g.filter(function (x) { return x.ok; }));
     if (S.modo === "lugar") g.forEach(function (x, n) {
-      if (!x.o && (!n || g[n - 1].o)) ls.appendChild(h("p", { "class": "n-h", text: "Sem lugar no mapa" }));
-      ls.appendChild(item(x.o, x.l, x.nome, x.refs.length > 1 ? pl(x.refs.length, "pedido", "pedidos") : "", x.qtd, x.ok, function () { marca(x, !x.ok); top(); }, function () { if (x.o) ir("guia", { g: x, o: x.o, l: x.l, nome: x.nome, qtd: x.qtd }); else { S.put = { p: { d: x.nome, c: x.cod } }; ir("guardar"); } }));
+      if (x.ok && (!n || !g[n - 1].ok)) ls.appendChild(h("p", { "class": "n-h", text: "Já separado" }));
+      else if (!x.ok && !x.o && (!n || g[n - 1].o)) ls.appendChild(h("p", { "class": "n-h", text: "Sem lugar no mapa" }));
+      ls.appendChild(item(x.o, x.l, x.nome, junta([!x.ok && x.refs.some(function (r) { return r.it.falta; }) ? "Não achado" : "", x.refs.length > 1 ? pl(x.refs.length, "pedido", "pedidos") : ""]), x.qtd, x.ok, function () { marca(x, !x.ok); top(); }, function () { if (x.o) ir("guia", { g: x, o: x.o, l: x.l, nome: x.nome, qtd: x.qtd }); else { S.put = { p: { d: x.nome, c: x.cod }, sep: 1 }; ir("guardar"); } }));
     });
     else L.forEach(function (o) {
       ls.appendChild(h("p", { "class": "n-h", text: junta([o.comprador || "Venda " + o.venda, o.comprador ? "venda " + o.venda : "", A.isNF(o) ? "falta NF-e" : ""]) }));
-      o.itens.forEach(function (i) { var m = A.matchItem(i); ls.appendChild(item(m && m.o, m && m.l, i.nome, "", i.qtd, i.ok, function () { i.ok = !i.ok; i.falta = 0; A.qsave(); top(); }, function () { if (m) ir("produto", { p: { d: i.nome, c: i.cod }, x: m }); else { S.put = { p: { d: i.nome, c: i.cod || i.sku || "" } }; ir("guardar"); } })); });
+      o.itens.forEach(function (i) { var m = A.matchItem(i); ls.appendChild(item(m && m.o, m && m.l, i.nome, "", i.qtd, i.ok, function () { i.ok = !i.ok; i.falta = 0; carimba(); selo(); top(); }, function () { if (m) ir("produto", { p: { d: i.nome, c: i.cod }, x: m }); else { S.put = { p: { d: i.nome, c: i.cod || i.sku || "" }, sep: 1 }; ir("guardar"); } })); });
     });
     corpo.appendChild(ls);
     var prox = g.filter(function (x) { return !x.ok && x.o; })[0];
-    pe.appendChild(bt("Imprimir", function () { A.printDay(L, S.dia === "m" ? "enviar amanhã" : "enviar hoje"); }));
+    pe.appendChild(bt("Imprimir", function () { A.printDay(L, S.dia === "m" ? "enviar amanhã" : S.dia === "d" ? "enviar depois" : "enviar hoje"); }));
     if (prox) pe.appendChild(bt(ok ? "Continuar" : "Começar", function () { proximo(); }, "pri"));
     return { t: ok === g.length ? "Tudo separado" : "Faltam " + (g.length - ok) + " de " + g.length, s: pl(L.length, "pedido", "pedidos"), tam: "full" };
   };
   function proximo() { var x = grupos(lista()).filter(function (y) { return !y.ok && y.o && !y.refs.every(function (r) { return S.pulo && S.pulo[r.o.id + r.it.nome]; }); })[0]; if (x) ir("guia", { g: x, o: x.o, l: x.l, nome: x.nome, qtd: x.qtd }, true); else { S.pulo = null; S.hist = []; S.pos = null; ir("separar", null, true); } }
 
-  /* caminho inteiro no mapa e um botão só */
+  /* um item por vez: onde está, quanto pegar e o caminho no mapa */
   TELAS.guia = function (d) {
-    var de = S.pos || [A.GATE.x, A.GATE.y - 0.2], r = G._caminho(A.S(), de, d.o), p = r.p, tot = 0, ps = h("ol", { "class": "n-ps" }), ant = 0;
-    S.path = p; S.on = d.o.id;
-    for (var i = 1; i < p.length; i++) { var m = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), a = G._ang(p[i - 1], p[i]); tot += m; if (m > 0.6) { ps.appendChild(h("li", { text: S.pos && i === 1 ? "Siga uns " + Math.max(1, Math.round(m)) + " m." : G._frase(G._giro(ant, a), m) })); ant = a; } }
-    corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(d.o, d.l) }), h("p", { "class": "n-mt", text: "uns " + Math.max(1, Math.round(tot)) + " m " + (S.pos ? "de onde você está" : "da entrada") })]));
-    if (d.l) corpo.appendChild(h("p", { text: nomeN(d.o, d.l) }));
-    if (!r.ok) corpo.appendChild(h("p", { "class": "n-al", text: "Não achei passagem livre no mapa. A linha mostra só a direção." })); else if (ps.children.length) corpo.appendChild(ps);
-    function chegou() { S.pos = p[p.length - 1].slice(); }
-    if (d.g) {
-      pe.appendChild(bt("Não achei", function () { chegou(); S.pulo = S.pulo || {}; d.g.refs.forEach(function (y) { S.pulo[y.o.id + y.it.nome] = 1; }); proximo(); aviso("Pulei. Ele continua na lista."); }));
-      pe.appendChild(bt("Peguei " + d.qtd, function () { chegou(); marca(d.g, true); A.beep(); var g = d.g; proximo(); aviso("Marcado.", function () { marca(g, false); ir("separar", null, true); }); }, "pri"));
-      return { t: d.nome, s: "Pegar " + pl(d.qtd, "unidade", "unidades") };
-    }
-    pe.appendChild(bt("Cheguei", function () { S.pos = null; ir("estante", { o: d.o, l: d.l }, true); }, "pri"));
-    return { t: d.nome || "Estante " + A.short(d.o) };
+    S.on = d.o.id; S.nv = d.l; var c = caminho(d.o), L = grupos(lista()).filter(function (x) { return x.o; }), feitos = L.filter(function (x) { return x.ok; }).length, m = d.g.t ? VM.pp(d.g.t) : null; S.path = c.p;
+    corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(d.o, d.l) }), h("div", null, [h("p", { "class": "n-un", text: "Pegar " + d.qtd }), h("p", { "class": "n-mt", text: "uns " + c.m + " m " + (S.pos ? "daqui" : "da entrada") })])]));
+    /* sem código igual, o par foi feito pelo nome: a pessoa confere */
+    var cods = d.g.refs.map(function (r) { return [A.an(r.it.cod), A.an(r.it.sku)]; }).reduce(function (x, y) { return x.concat(y); }, []).filter(function (x) { return x.length >= 5; }), igual = m && (A.an(m.nome) === A.an(d.nome) || cods.some(function (k) { return A.an(d.g.t).indexOf(k) >= 0; }));
+    if (m && !igual) corpo.appendChild(h("p", { "class": "n-al", text: "Confira: na estante está como “" + m.nome + "”." }));
+    if (!c.ok) corpo.appendChild(h("p", { "class": "n-mt", text: "Não achei passagem livre no mapa. A linha mostra só a direção." }));
+    corpo.appendChild(frente(d.o, d.l));
+    function chegou() { S.pos = c.p[c.p.length - 1].slice(); }
+    pe.appendChild(bt("Não achei", function () { chegou(); S.pulo = S.pulo || {}; d.g.refs.forEach(function (y) { y.it.falta = 1; S.pulo[y.o.id + y.it.nome] = 1; }); A.qsave(); proximo(); aviso("Ficou na lista como não achado."); }));
+    pe.appendChild(bt("Peguei " + d.qtd, function () { chegou(); var volt = marca(d.g, true); A.beep(); proximo(); aviso("Marcado.", function () { volt(); ir("separar", null, true); }); }, "pri"));
+    return { t: d.nome, s: "Item " + Math.min(L.length, feitos + 1) + " de " + L.length };
   };
 
   TELAS.importar = function () {
     var dia = "h", tx = h("textarea", { "class": "n-tx", "aria-label": "Lista de pedidos", placeholder: "Cole aqui as linhas da planilha, com o cabeçalho" }), f = h("input", { type: "file", accept: ".csv,.tsv,.txt,text/csv,text/plain", hidden: "" }), sg = h("div", { "class": "n-sg", role: "group", "aria-label": "Dia de envio" }), er = h("p", { "class": "n-al", role: "alert", hidden: "" });
-    [["h", "Para hoje"], ["m", "Para amanhã"], ["", "Data da lista"]].forEach(function (x) { sg.appendChild(h("button", { type: "button", "aria-pressed": dia === x[0] ? "true" : "false", text: x[1], onclick: function (e) { dia = x[0]; [].forEach.call(sg.children, function (b) { b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false"); }); } })); });
-    f.onchange = function () { var a = f.files[0]; if (!a) return; var r = new FileReader(); r.onload = function () { tx.value = r.result; aviso("Arquivo aberto. Toque em Trazer."); }; r.readAsText(a, "utf-8"); };
-    corpo.appendChild(sg); corpo.appendChild(tx); corpo.appendChild(er); corpo.appendChild(f); corpo.appendChild(bt("Abrir arquivo CSV", function () { f.click(); }));
-    pe.appendChild(bt("Trazer pedidos", function () {
+    [["h", "Para hoje"], ["m", "Para amanhã"], ["", "Data da planilha"]].forEach(function (x) { sg.appendChild(h("button", { type: "button", "aria-pressed": dia === x[0] ? "true" : "false", text: x[1], onclick: function (e) { dia = x[0]; [].forEach.call(sg.children, function (b) { b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false"); }); } })); });
+    f.onchange = function () { var a = f.files[0]; if (!a) return; var r = new FileReader(); r.onload = function () { tx.value = r.result; traz(); }; r.readAsText(a, "utf-8"); };
+    corpo.appendChild(sg); corpo.appendChild(bt("Abrir planilha CSV", function () { f.value = ""; f.click(); })); corpo.appendChild(h("p", { "class": "n-h", text: "Ou cole as linhas" })); corpo.appendChild(tx); corpo.appendChild(er); corpo.appendChild(f);
+    function traz() {
       var $ = function (i) { return document.getElementById(i); }, n0 = A.orders().length; $("ped").value = tx.value; $("pDia").value = dia; $("pBuild").click();
       var m = $("pMsg").textContent; if (/^Não achei/.test(m) || (!A.orders().length && !n0)) { er.hidden = false; er.textContent = m || "Não achei itens nessa lista."; return; }
-      S.dia = dia === "m" ? "m" : "h"; S.hist = []; ir("separar", null, true); aviso(m);
-    }, "pri"));
+      S.dia = dia === "m" ? "m" : "h"; if (!dia && !ddia().length) S.dia = damanha().length ? "m" : "d"; S.hist = []; ir("separar", null, true); aviso(m);
+    }
+    pe.appendChild(bt("Trazer pedidos", traz, "pri"));
     return { t: "Trazer pedidos", s: "Precisa de venda, código, produto e quantidade", tam: "full" };
   };
 
@@ -587,19 +631,33 @@
     f.onchange = function () { var a = f.files[0]; if (!a) return; window.VEstoque.importFile(a, function (e, q) { if (e) aviso(typeof e === "string" ? e : e.message || "Não consegui ler esse arquivo."); else { ir("mais", null, true); aviso("Estoque de " + pl(q, "produto", "produtos") + " atualizado."); } }); };
     corpo.appendChild(f);
     g("Dados", [acao("entra", "Trazer pedidos", "", function () { ir("importar"); }), window.VEstoque ? acao("caixa", "Estoque do Omie", window.VEstoque.when() || "Abra a planilha exportada do Omie", function () { f.click(); }) : null, acao("disco", "Baixar backup", "Guarde uma cópia toda semana", function () { cl("bBak"); aviso("Backup baixado."); }), acao("sai", "Restaurar backup", "", function () { cl("bRst"); })]);
-    g("Estantes", [acao("num", "Numerar estantes", "F na frente, T atrás, com prévia", function () { window.VNum.open(); }), acao("print", "Imprimir etiquetas", "", function () { A.printLabels(); })]);
-    g("Aparelho", [document.getElementById("nAvisos") ? acao("sino", "Avisos", "", function () { cl("nAvisos"); }) : null, acao("sol", "Modo sol", raiz.classList.contains("sol") ? "Ligado" : "Mais contraste para usar na rua", function () { cl("solBtn"); ir("mais", null, true); }), acao("lapis", "Editor do mapa e 3D", "Mudar estantes de lugar", function () { raiz.classList.remove("novo"); A.go("Map"); })]);
+    var nf = Object.keys(faltam()).length, na = Object.keys(alias()).length;
+    if (nf || na) g("Códigos de barras", [acao("bipar", "Códigos que faltam no Omie", junta([nf ? pl(nf, "sem cadastro", "sem cadastro") : "", na ? pl(na, "aprendido", "aprendidos") : ""]), function () { ir("codigos"); })]);
+    g("Estantes", [acao("num", "Numerar estantes", "Dar número e letra a cada estante", function () { window.VNum.open(); }), acao("print", "Imprimir etiquetas", "", function () { A.printLabels(); })]);
+    g("Aparelho", [document.getElementById("nAvisos") ? acao("sino", "Avisos", "", function () { cl("nAvisos"); }) : null, acao("sol", "Modo sol", raiz.classList.contains("sol") ? "Ligado" : "Mais contraste para usar na rua", function () { cl("solBtn"); ir("mais", null, true); }), acao("lapis", "Editor do mapa", "Mudar estantes de lugar", function () { raiz.classList.remove("novo"); A.go("Map"); })]);
     return { t: "Mais", tam: "full" };
+  };
+
+  /* o que foi bipado e o Omie não conhece, para cadastrar lá */
+  TELAS.codigos = function () {
+    var f = faltam(), a = alias(), L = A.catAll(), ls = h("div", { "class": "n-ls" }), tx = ["codigo de barras;codigo do produto;produto"];
+    function lin(k, nome, sub, fn) { ls.appendChild(h("button", { "class": "n-it", type: "button", onclick: fn }, [h("span", { "class": "t" }, [k, h("small", { text: junta([nome, sub]) })]), fn ? ic("seta", 20) : null])); }
+    var kf = Object.keys(f), ka = Object.keys(a);
+    if (kf.length) ls.appendChild(h("p", { "class": "n-h", text: "Falta dizer o produto" })); kf.forEach(function (k) { tx.push(k + ";;"); lin(k, "Bipado " + pl(f[k], "vez", "vezes"), "", function () { ir("bipar", { c: k }); }); });
+    if (ka.length) ls.appendChild(h("p", { "class": "n-h", text: "Aprendidos neste aparelho" })); ka.forEach(function (k) { var p = L.filter(function (x) { return x.c === a[k] || x.d === a[k]; })[0] || { d: a[k], c: "" }; tx.push(k + ";" + p.c + ";" + p.d); lin(k, p.d, "toque para esquecer", function () { var v = a[k]; esquece(k); ir("codigos", null, true); aviso("Código esquecido.", function () { var b = alias(); b[k] = v; try { localStorage.setItem(ALI, JSON.stringify(b)); } catch (e) {} ir("codigos", null, true); }); }); });
+    if (!ls.firstChild) ls.appendChild(h("p", { "class": "n-mt", text: "Nenhum código pendente." }));
+    corpo.appendChild(ls); pe.appendChild(bt("Copiar a lista", function () { navigator.clipboard.writeText(tx.join("\n")).then(function () { aviso("Lista copiada."); }, function () { aviso("Este navegador não deixou copiar."); }); }, "pri"));
+    return { t: "Códigos que faltam no Omie", tam: "full" };
   };
 
   /* ---------- eventos ---------- */
   var bT = 0;
   busca.oninput = function () { limpa.hidden = !busca.value; clearTimeout(bT); bT = setTimeout(function () { var q = busca.value.trim(); if (q.length < 2) { if (S.v === "busca") ir("inicio"); return; } ir("busca", { q: q }, S.v === "busca"); }, 140); };
-  busca.onkeydown = function (e) { if (e.key === "Enter") { var q = busca.value.trim(); if (/^\d{8,14}$/.test(q)) A.catLoad(function () { var r = doCodigo(q); if (r.p) ir("produto", { p: r.p }); }); busca.blur(); } };
-  var os = VM.save, mT = 0; VM.save = function () { var r = os.apply(this, arguments); clearTimeout(mT); mT = setTimeout(function () { if (raiz.classList.contains("novo")) mapa(); }, 60); return r; };
+  busca.onkeydown = function (e) { if (e.key === "Enter") { clearTimeout(bT); var q = busca.value.trim(); if (/^\d{8,14}$/.test(q)) A.catLoad(function () { var r = doCodigo(q); if (r.p) ir("produto", { p: r.p }); else ir("bipar", { c: q }); }); else if (q.length > 1) ir("busca", { q: q }, S.v === "busca"); busca.blur(); } };
+  var os = VM.save, mT = 0; VM.save = function () { var r = os.apply(this, arguments); clearTimeout(mT); mT = setTimeout(function () { if (raiz.classList.contains("novo")) mapa(); }, 60); if (r === false) setTimeout(function () { aviso("Não salvou: a memória deste aparelho está cheia. Baixe o backup em Mais."); }, 80); return r; };
   var rT = 0, lw = 0; window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(function () { if (window.innerWidth !== lw || largo()) { lw = window.innerWidth; mapa(); foca(); } }, 120); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) para(); else if (S.v === "bipar" && raiz.classList.contains("novo")) ir("bipar", null, true); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) para(); else if ((S.v === "bipar" || (S.v === "guardar" && S.put && !S.put.p)) && raiz.classList.contains("novo")) ir(S.v, null, true); });
   A.catLoad(function () {});
   ir("inicio");
-  window.VNovo = { ir: ir, S: S };
+  window.VNovo = { ir: ir, S: S, aviso: aviso };
 })();

@@ -1,13 +1,17 @@
 ﻿/* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v11";
-var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json", "./guia.js", "./numerar.js", "./novo.js", "./estoque.js"];
+var VERSAO = "vimad-v12";
+var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json", "./guia.js", "./numerar.js", "./mapa3d.js", "./novo.js", "./estoque.js"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
 /* Leitor de texto das fotos (tesseract): cache proprio, sobrevive as atualizacoes do app. */
 var OCR = /jsdelivr\.net\/npm\/(tesseract|@tesseract|@zxing)/;
 var API = /\/(pendencias|pedidos|resumo|historico|eventos|notificacao)(\/|$|\?)/;
 
+/* leitor de codigo para aparelho sem leitor proprio (iPhone): ja fica guardado. Sem rede, nao trava a instalacao. */
+var ZX = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+function leitor() { return caches.open("vimad-ocr").then(function (c) { return c.match(ZX).then(function (h) { return h || fetch(ZX).then(function (r) { if (r.ok) return c.put(ZX, r); }); }); }).catch(function () {}); }
+
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(leitor).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
@@ -24,7 +28,7 @@ self.addEventListener("fetch", function (e) {
   if (API.test(new URL(r.url).pathname)) return;   // rede direta, sem cache
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then(function (res) {
-      var cp = res.clone(); caches.open(VERSAO).then(function (c) { c.put("./index.html", cp); });
+      if (res.ok) { var cp = res.clone(); caches.open(VERSAO).then(function (c) { c.put("./index.html", cp); }); }
       return res;
     }).catch(function () { return caches.match("./index.html"); }));
     return;
