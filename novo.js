@@ -154,6 +154,30 @@
     ".n-foto .btns{margin:0}#app .n-foto .btns>.btn:first-child{display:none!important}",
     "#app .n-foto .btn{min-height:48px;width:100%;margin:0;border:0;border-radius:var(--r2);background:var(--gl);color:var(--g);font-weight:600;display:flex;align-items:center;justify-content:center}",
     ".n-ps{margin:0;padding:0 0 0 var(--s6);display:flex;flex-direction:column;gap:var(--s1);font-variant-numeric:tabular-nums}",
+    "/* registrar estantes e fotos */",
+    ".n-jr{display:flex;flex-direction:column;gap:var(--s2)}",
+    ".n-jl{display:flex;justify-content:space-between;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}",
+    ".n-jl span:first-child::before{content:'← '}.n-jl span:last-child::after{content:' →'}",
+    ".n-jt{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s2);border-radius:var(--r2);background:var(--bg);box-shadow:inset 0 -6px 0 #E8742A;scroll-snap-type:x proximity;scrollbar-width:none;min-height:120px;align-items:flex-end}",
+    ".n-jt::-webkit-scrollbar{display:none}.n-jt .vz{color:var(--mut);font-size:14px;line-height:20px;align-self:center;padding:0 var(--s2)}",
+    "#app .n-jb{position:relative;flex:none;width:112px;min-height:104px;margin-bottom:6px;padding:var(--s2);border:0;border-radius:var(--r1);background:#E6CFA0;color:#2A1E0C;display:flex;flex-direction:column;gap:var(--s1);text-align:left;font-size:12px;line-height:16px;font-weight:600;scroll-snap-align:end}",
+    "#app .n-jb i{position:absolute;top:4px;left:4px;min-width:20px;height:20px;border-radius:10px;background:#14201a;color:#fff;font:700 12px/20px var(--f);font-style:normal;text-align:center;z-index:1}",
+    "#app .n-jb img{width:100%;height:56px;object-fit:cover;border-radius:4px}",
+    "#app .n-jb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-left:20px}#app .n-jb img:not([hidden])+span{padding-left:0}",
+    "#app .n-jb small{font-weight:400;opacity:.8}",
+    "#app .n-jb.nv{animation:n-jb .7s var(--eo)}@keyframes n-jb{from{transform:translateY(-16px);background:var(--pl)}}",
+    ".n-jc{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4);border-radius:var(--r2);background:var(--bg);font-size:14px;line-height:20px}",
+    ".n-jc.ok{background:var(--gl);color:var(--g);font-weight:600}.n-jc.al{background:var(--redl);color:var(--red);font-weight:500}",
+    ".n-jc .n-rw{flex-wrap:wrap;gap:var(--s2)}#app .n-jc .n-b{background:var(--w)}",
+    ".n-ok{padding:var(--s4);border-radius:var(--r2);background:var(--gl);color:var(--g);font-weight:600}",
+    "#app .n-pl.ok{background:var(--gl);color:var(--g)}",
+    "#app .n-pr{margin:0 0 var(--s2);font:700 24px/32px var(--f);font-variant-numeric:tabular-nums}",
+    "#app .n-it img.n-fo{flex:none;width:48px;height:48px;object-fit:cover;border-radius:var(--r1)}",
+    "#app img.n-fn{width:100%;max-height:200px;object-fit:cover;border-radius:var(--r2);margin-bottom:var(--s2)}",
+    "#app img.n-fg{width:100%;max-height:240px;object-fit:contain;border-radius:var(--r2);background:var(--bg)}",
+    "#app img[hidden]{display:none}",
+    ".m-es.pa rect{rx:.25px;stroke:#BA7517;stroke-width:1.5px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;fill:#fbe6c4}.m-es.pa text{fill:#854F0B}.m-es.pa.on rect{fill:var(--g);stroke:none}.m-es.pa.on text{fill:#fff}",
+    ".m-ob.m-pc{fill:#fbe6c4;stroke:#BA7517;stroke-width:1.5px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;cursor:pointer}",
     "/* aviso */",
     ".n-ts{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;width:min(440px,calc(100vw - 32px));background:#14201a;color:#fff;border-radius:var(--r2);padding:var(--s1) var(--s1) var(--s1) var(--s4);min-height:56px;display:flex;align-items:center;gap:var(--s3);font-size:14px;line-height:20px;box-shadow:0 8px 32px #14201a40;animation:n-ts var(--d3) var(--eo)}",
     "@keyframes n-ts{from{opacity:0;transform:translate(-50%,-8px)}}",
@@ -216,7 +240,7 @@
     mapa: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14",
     busca: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", lista: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
     bipar: "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8",
-    mais: "M4 7h16M4 12h16M4 17h16", x: "M6 6l12 12M18 6L6 18", volta: "M15 5l-7 7 7 7", caixa: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", ok: "M5 13l4 4L19 7",
+    mais: "M4 7h16M4 12h16M4 17h16", jornada: "M5 21V4M5 4h12l-2 4 2 4H5", palete: "M3 15h18M3 19h18M5 15v4M12 15v4M19 15v4M6 15V8h12v7", foto: "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z", x: "M6 6l12 12M18 6L6 18", volta: "M15 5l-7 7 7 7", caixa: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", ok: "M5 13l4 4L19 7",
     cima: "M6 14l6-6 6 6", seta: "M9 5l7 7-7 7", sai: "M12 16V4M7 9l5-5 5 5M4 20h16", entra: "M12 4v12M7 11l5 5 5-5M4 20h16", num: "M9 4L7 20M17 4l-2 16M4 9h16M3 15h16", print: "M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z", sol: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1", sino: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", disco: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6", lapis: "M4 20l1-5L16 4l4 4L9 19z"
   };
   function ic(n, t) {
@@ -227,7 +251,7 @@
   function m2(n) { return n == null ? "" : String(n).replace(".", ","); }
 
   /* ---------- dados ---------- */
-  function estantes() { return A.S().objs.filter(function (o) { return o.t === "estante" && o.x > -2; }); }
+  function estantes() { return A.S().objs.filter(function (o) { return (o.t === "estante" || (o.t === "pallet" && o.prod)) && o.x > -2; }); }
   function ender(o, l) { return A.short(o) + (l ? "-" + A.nv(o, l) : ""); }
   function pend(o) { return o.itens.some(function (i) { return !i.ok; }); }
   function ddia() {
@@ -255,8 +279,13 @@
   }
   /* devolve como desfazer, sem mexer no que já estava pego */
   function marca(g, v) { var an = g.refs.map(function (r) { return [r.it, r.it.ok, r.it.falta]; }); g.refs.forEach(function (r) { r.it.ok = v; r.it.falta = 0; }); carimba(); selo(); return function () { an.forEach(function (x) { x[0].ok = x[1]; x[0].falta = x[2]; }); carimba(); selo(); }; }
+  /* preco de venda do Omie (precos.json: codigo -> [preco, foto]) */
+  var PR = null; (function () { try { fetch("precos.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { PR = j; if (atual && /^(busca|produto|estante)$/.test(atual.v)) ir(atual.v, atual.d, true); } }, function () {}); } catch (e) {} })();
+  function prDe(c) { if (!PR || !c) return null; var v = PR[c]; if (v) return v; var k = A.an(c); for (var x in PR) if (A.an(x) === k) return PR[x]; return null; }
+  function preco(c) { var v = prDe(c); return v && v[0] ? "R$ " + v[0].toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+,)/g, ".") : ""; }
+  function fotoWeb(c) { var v = prDe(c); return v && v[1] ? "https://http2.mlstatic.com/" + v[1] + "-F.jpg" : ""; }
   function omie(c) { var e = c && window.VEstoque ? window.VEstoque.get(c) : null; return e ? "Omie " + m2(e.disponivel) : ""; }
-  function nomeN(o, l) { return "Estante " + A.short(o) + ", nível " + A.nv(o, l) + (l === 1 ? ", o de baixo" : l === (o.lv || 1) ? ", o de cima" : ""); }
+  function nomeN(o, l) { return tipoN(o) + ", nível " + A.nv(o, l) + (l === 1 ? ", o de baixo" : l === (o.lv || 1) ? ", o de cima" : ""); }
   var ALI = "vimad-eans-v1";
   function alias() { try { return JSON.parse(localStorage.getItem(ALI)) || {}; } catch (e) { return {}; } }
   /* mesma chave para unidade, caixa e etiqueta GS1 */
@@ -321,7 +350,7 @@
     var fit = dt ? Math.min(cw / L, ch / W) : Math.min(cw / W, ch / L);
     var perto = dt ? Math.min(ch / W, Math.max(fit * 1.7, 46)) : Math.min(cw / W, 70);
     var k = S.tudo ? fit : Math.max(fit, perto);
-    V = { dt: dt, k: k, P: dt ? function (x, y) { return [y1 - y, x - x0]; } : function (x, y) { return [x - x0, y - y0]; } };
+    V = { dt: dt, k: k, P: dt ? function (x, y) { return [y1 - y, x - x0]; } : function (x, y) { return [x - x0, y - y0]; }, W: dt ? function (a, b) { return [b + x0, y1 - a]; } : function (a, b) { return [a + x0, b + y0]; } };
     function R(o) { var a = V.P(o.x, o.y), b = V.P(o.x + o.w, o.y + o.h); return { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), w: Math.max(0.1, Math.abs(a[0] - b[0])), h: Math.max(0.1, Math.abs(a[1] - b[1])) }; }
     V.R = R;
     var vw = dt ? L : W, vh = dt ? W : L;
@@ -341,12 +370,12 @@
       if (o.t === "estante" || o.t === "rotulo" || o.t === "foto" || o.x < -2) return;
       var r = R(o), sala = o.t === "area" || o.t === "sala";
       if (o.n === "Entrada") return;
-      sv("rect", { x: r.x, y: r.y, width: r.w, height: r.h, rx: 0.08, "class": sala ? "m-rm" : "m-ob" }, g);
+      sv("rect", { x: r.x, y: r.y, width: r.w, height: r.h, rx: 0.08, "class": sala ? "m-rm" : "m-ob" + (o.t === "pallet" && S.v === "pallets" ? " m-pc" : "") }, g);
       if (sala && r.w > 1.5) { var t = sv("text", { x: r.x + r.w / 2, y: r.y + r.h / 2 + 0.1, "class": "m-tx" }, g); t.textContent = o.n; if (r.w < o.n.length * 0.2) t.setAttribute("transform", "rotate(-90 " + (r.x + r.w / 2) + " " + (r.y + r.h / 2) + ")"); }
     });
     es.forEach(function (o) {
       var r = R(o), c = A.short(o), cheio = (o.prod || []).some(function (a) { return a && a.length; }), on = S.on === o.id;
-      var e = sv("g", { "class": "m-es" + (cheio ? "" : " vz") + (rota[o.id] ? " rt" : "") + (on ? " on" : ""), role: "button", "aria-label": o.n }, g);
+      var e = sv("g", { "class": "m-es" + (ePal(o) ? " pa" : "") + (cheio ? "" : " vz") + (rota[o.id] ? " rt" : "") + (on ? " on" : ""), role: "button", "aria-label": o.n }, g);
       sv("rect", { x: r.x + 0.02, y: r.y + 0.02, width: r.w - 0.04, height: r.h - 0.04, rx: 0.1 }, e);
       var pe1 = r.h > r.w * 1.3, lg = pe1 ? r.h : r.w, cu = pe1 ? r.w : r.h, fs = Math.min(0.46, cu * 0.8, lg / (c.length * 0.72)), mx = r.x + r.w / 2, my = r.y + r.h / 2, t = sv("text", { x: mx, y: my + fs * 0.36, "font-size": fs }, e);
       if (pe1 && r.w < c.length * 0.32) t.setAttribute("transform", "rotate(-90 " + mx + " " + my + ")"); else if (pe1) t.setAttribute("font-size", Math.min(0.46, r.w / (c.length * 0.72)));
@@ -363,6 +392,8 @@
     g.onclick = function (ev) {
       var b = g.getBoundingClientRect(), px = (ev.clientX - b.left) / k, py = (ev.clientY - b.top) / k, me = null, md = Math.max(0.5, 24 / k);
       es.forEach(function (o) { var r = R(o), d = Math.hypot(Math.max(r.x - px, 0, px - r.x - r.w), Math.max(r.y - py, 0, py - r.y - r.h)); if (d < md) { md = d; me = o; } });
+      if (S.v === "pallets" && S.palNovo) { var wc = V.W(px, py), np = palCria(wc[0], wc[1]); S.palNovo = false; S.hist = []; ir("estante", { o: np, l: 1 }); aviso(np.n + " criado.", function () { palTira(np); ir("pallets", null, true); }); return; }
+      if (S.v === "pallets" && !me) { var mp = null, mq = Math.max(0.5, 24 / k); palLivres().forEach(function (o) { var r = R(o), d2 = Math.hypot(Math.max(r.x - px, 0, px - r.x - r.w), Math.max(r.y - py, 0, py - r.y - r.h)); if (d2 < mq) { mq = d2; mp = o; } }); if (mp) { var u0 = palUsa(mp); ir("estante", { o: mp, l: 1 }); aviso(mp.n + " agora é o lugar " + A.short(mp) + ".", function () { u0(); ir("pallets", null, true); }); return; } }
       if (me) tocou(me);
     };
     sc.replaceChildren(g); bTudo.textContent = S.tudo ? "Aproximar" : "Ver tudo"; bTudo.hidden = Math.abs(fit - perto) < 2;
@@ -394,7 +425,7 @@
   function para() { if (cam) { cam.stop(); cam = null; } }
   function ir(v, d, troca) {
     para(); if (tE) { tE.remove(); tE = null; } if (!troca && atual && v !== "inicio") S.hist.push(atual); if (v === "inicio") { S.hist = []; S.put = null; }
-    atual = { v: v, d: d || {} }; S.v = v; S.on = null; S.nv = null; S.path = null; pe.replaceChildren();
+    atual = { v: v, d: d || {} }; S.v = v; S.palNovo = false; S.on = null; S.nv = null; S.path = null; pe.replaceChildren();
     if (v === "busca") { if (busca.value.trim() !== d.q) busca.value = d.q; } else busca.value = ""; limpa.hidden = !busca.value; corpo.replaceChildren(); corpo.scrollTop = 0;
     var r = TELAS[v](atual.d) || {};
     titulo.replaceChildren(document.createTextNode(r.t || "")); if (r.s) titulo.appendChild(h("small", { text: r.s }));
@@ -406,7 +437,7 @@
   function volta() { var a = S.hist.pop(); if (!a) { ir("inicio"); return; } ir(a.v, a.d, true); }
   function bt(t, fn, c) { return h("button", { "class": "n-b" + (c ? " " + c : ""), type: "button", text: t, onclick: fn }); }
   function acao(icone, t, s, fn, pri) { return h("button", { "class": "n-go" + (pri ? " pri" : ""), type: "button", onclick: fn }, [h("i", null, [ic(icone)]), h("span", null, [h("b", { text: t }), s ? h("small", { text: s }) : null]), ic("seta", 20)]); }
-  function linha(o, l, nome, sub, fn) { return h("button", { "class": "n-it", type: "button", onclick: fn }, [h("span", { "class": "n-pl" + (o ? "" : " no"), text: o ? ender(o, l) : "Sem lugar" }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null])]); }
+  function linha(o, l, nome, sub, fn, cod) { return h("button", { "class": "n-it", type: "button", onclick: fn }, [h("span", { "class": "n-pl" + (o ? "" : " no"), text: o ? ender(o, l) : "Sem lugar" }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null]), cod !== undefined ? foto(chaveF(nome, cod), "n-fo", fotoWeb(cod)) : null]); }
   function junta(a) { return a.filter(Boolean).join(" · "); }
 
   TELAS.inicio = function () {
@@ -415,25 +446,28 @@
     else if (am.length) corpo.appendChild(acao("lista", "Separar os de amanhã", pl(am.length, "pedido", "pedidos"), function () { S.dia = "m"; ir("separar"); }, true));
     else corpo.appendChild(acao("entra", "Trazer os pedidos de hoje", "Cole a lista ou abra o arquivo", function () { ir("importar"); }, true));
     corpo.appendChild(h("div", { "class": "n-gr" }, [acao("bipar", "Bipar um produto", "Mostra o que é e onde fica", function () { ir("bipar"); }), acao("caixa", "Guardar produto", "Escolha a estante, o nível e as caixas", function () { S.put = {}; ir("guardar"); })]));
+    var jc = jConta(jLe()); corpo.appendChild(acao("jornada", "Registrar estantes", jc.f ? jc.f + " de " + jc.t + " níveis prontos" : "Estante por estante, nível por nível", function () { ir("jornada", { ir: 1 }); }));
     return { t: "O que você vai fazer?", s: "Ou toque numa estante para ver o que tem nela" };
   };
 
   TELAS.busca = function (d) {
-    var q = d.q, m = A.find(q), ls = h("div", { "class": "n-ls" }), vistos = {};
+    var q = d.q, m = noNome(q, A.find(q)), ls = h("div", { "class": "n-ls" }), vistos = {};
     m.slice(0, 40).forEach(function (x) { vistos[x.o.id + ":" + x.l + ":" + x.t] = 1; ls.appendChild(linhaItem(x)); });
     corpo.appendChild(ls);
     A.catLoad(function () {
       if (atual.d !== d) return;
-      A.catFind(q, 12).forEach(function (p) {
+      A.catFind(q, 20, true).forEach(function (p) {
         var w = lugares(p);
-        if (!w.length) ls.appendChild(linha(null, 0, p.d, junta([p.c, omie(p.c)]), function () { ir("produto", { p: p }); }));
+        if (!w.length) ls.appendChild(linha(null, 0, p.d, junta([preco(p.c), p.c, omie(p.c)]), function () { ir("produto", { p: p }); }, p.c));
         else w.forEach(function (x) { var k = x.o.id + ":" + x.l + ":" + x.t; if (!vistos[k]) { vistos[k] = 1; ls.insertBefore(linhaItem(x), ls.querySelector(".no") ? ls.querySelector(".no").parentNode : null); } });
       });
       if (!ls.firstChild) { corpo.appendChild(h("p", { "class": "n-mt", text: "Nada parecido com “" + q + "”. Tente só uma parte do nome ou o código." })); corpo.appendChild(bt("Bipar o produto", function () { ir("bipar"); })); }
     });
     return { t: "Resultado da busca", tam: "full" };
   };
-  function linhaItem(x) { var p = VM.pp(x.t); return linha(x.o, x.l, p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]), function () { ir("produto", { p: { d: p.nome, c: p.cod }, x: x }); }); }
+  function linhaItem(x) { var p = VM.pp(x.t); return linha(x.o, x.l, p.nome, junta([preco(p.cod), p.cod, VM.ql(p), omie(p.cod)]), function () { ir("produto", { p: { d: p.nome, c: p.cod }, x: x }); }, p.cod || ""); }
+  /* busca: primeiro quem tem o texto no nome, depois quem so bate no codigo */
+  function noNome(q, m) { var ws = String(q).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean); function n(x) { var t = VM.pp(x.t).nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return ws.every(function (w) { return t.indexOf(w) >= 0; }) ? 0 : 1; } return m.map(function (x, i) { return [n(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; }); }
 
   function caminho(o) { var r = G._caminho(A.S(), S.pos && S.v === "guia" ? S.pos : [A.GATE.x, A.GATE.y - 0.2], o), m = 0; for (var i = 1; i < r.p.length; i++) m += Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]); return { p: r.p, ok: r.ok, m: Math.max(1, Math.round(m)) }; }
   function pos(l, n) { return n < 2 ? "" : l === n ? "em cima" : l === 1 ? "embaixo" : ""; }
@@ -448,13 +482,17 @@
     if (d.x && d.x.o.prod && (d.x.o.prod[d.x.l - 1] || []).indexOf(d.x.t) >= 0) { x = d.x; w = [x].concat(w.filter(function (y) { return !(y.o.id === x.o.id && y.l === x.l && y.t === x.t); })); }
     if (!x) {
       corpo.appendChild(h("p", { "class": "n-al", text: "Ainda não tem lugar no mapa. Se achou o produto, guarde aqui e da próxima vez o app mostra onde está." }));
+      if (preco(p.c)) corpo.appendChild(h("p", { "class": "n-pr", text: preco(p.c) }));
       corpo.appendChild(h("p", { "class": "n-mt", text: junta([p.c ? "Código " + p.c : "", omie(p.c)]) }));
+      corpo.appendChild(foto(chaveF(p.d, p.c), "n-fg", fotoWeb(p.c)));
       pe.appendChild(bt("Definir o lugar", function () { S.put = { p: p }; ir("guardar"); }, "pri"));
       return { t: p.d };
     }
     S.on = x.o.id; S.nv = x.l; var i = VM.pp(x.t), c = caminho(x.o); S.path = c.p;
     corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(x.o, x.l) }), h("p", { "class": "n-mt", text: "uns " + c.m + " m da entrada" })]));
+    if (preco(i.cod)) corpo.appendChild(h("p", { "class": "n-pr", text: preco(i.cod) }));
     var inf = junta([i.cod ? "Código " + i.cod : "", VM.ql(i), omie(i.cod)]); if (inf) corpo.appendChild(h("p", { "class": "n-mt", text: inf }));
+    corpo.appendChild(foto(chaveF(i.nome, i.cod), "n-fg", fotoWeb(i.cod)));
     corpo.appendChild(frente(x.o, x.l));
     if (w.length > 1) { corpo.appendChild(h("p", { "class": "n-h", text: "Também está em" })); var ls = h("div", { "class": "n-ls" }); w.slice(1).forEach(function (y) { ls.appendChild(linhaItem(y)); }); corpo.appendChild(ls); }
     pe.appendChild(bt("Quantidade", function () { ir("editar", { o: x.o, l: x.l, t: x.t }); }));
@@ -466,14 +504,16 @@
     var o = d.o, n = Math.max(1, o.lv || 1), rk = h("div", { "class": "n-rk" }), tot = 0; S.on = o.id; S.nv = d.l || null;
     for (var l = n; l >= 1; l--) (function (l) {
       var a = (o.prod && o.prod[l - 1]) || [], c = h("div"); tot += a.length;
-      a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [h("span", { "class": "t" }, [p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]) ? h("small", { text: junta([p.cod, VM.ql(p), omie(p.cod)]) }) : null]), ic("lapis", 18)])); });
+      c.appendChild(foto(chaveN(o, l), "n-fn")); a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [foto(chaveF(p.nome, p.cod), "n-fo", fotoWeb(p.cod)), h("span", { "class": "t" }, [p.nome, h("small", { text: junta([preco(p.cod), p.cod, VM.ql(p), omie(p.cod)]) })]), ic("lapis", 18)])); });
       if (!a.length) c.appendChild(h("div", { "class": "vz", text: "Vazio" }));
       rk.appendChild(h("div", { "class": "n-lv" + (d.l === l ? " on" : "") }, [h("b", { text: A.nv(o, l) }), c]));
     })(l);
     corpo.appendChild(rk);
     if (d.l) setTimeout(function () { var e = rk.querySelector(".on"); if (e && atual.d === d) corpo.scrollTop = Math.max(0, e.offsetTop - corpo.offsetTop - 8); }, 40);
+    if (ePal(o) && !tot) pe.appendChild(bt("Tirar pallet", function () { var u = palTira(o); ir("pallets", null, true); aviso(o.n + " saiu do mapa.", function () { if (u) u(); ir("estante", { o: o, l: 1 }, true); }); }, "red"));
+    else pe.appendChild(bt("Registrar", function () { jVai(o, d.l || primeiroLivre(o)); ir("jornada"); }));
     pe.appendChild(bt("Guardar aqui", function () { S.put = { o: o, l: d.l || null }; ir("guardar"); }, "pri"));
-    return { t: "Estante " + A.short(o), s: tot ? pl(tot, "produto", "produtos") + " em " + pl(n, "nível", "níveis") : "Nada mapeado ainda", tam: "half" };
+    return { t: tipoN(o), s: tot ? pl(tot, "produto", "produtos") + " em " + pl(n, "nível", "níveis") : "Nada mapeado ainda", tam: "half" };
   };
 
   function passador(t, v, muda) {
@@ -488,7 +528,9 @@
 
   TELAS.editar = function (d) {
     var p = VM.pp(d.t); S.on = d.o.id; S.nv = d.l;
+    var fe = foto(chaveF(p.nome, p.cod), "n-fg"); corpo.appendChild(fe);
     qtds(p).forEach(function (e) { corpo.appendChild(e); });
+    corpo.appendChild(btFoto(chaveF(p.nome, p.cod), "Foto do produto", 640, function () { var n2 = foto(chaveF(p.nome, p.cod), "n-fg"); fe.replaceWith(n2); fe = n2; }));
     if (omie(p.cod)) corpo.appendChild(h("p", { "class": "n-mt", text: "No " + omie(p.cod) + " unidades" }));
     corpo.appendChild(bt("Mudar de lugar", function () { S.put = { p: { d: p.nome, c: p.cod }, cx: p.cx, upc: p.upc, sol: p.sol, de: d }; ir("guardar"); }));
     corpo.appendChild(bt("Tirar desta estante", function () { var i = tira(d.o, d.l, d.t); VM.save(); volta(); aviso("Tirado da " + ender(d.o, d.l) + ".", function () { poe(d.o, d.l, d.t, i); VM.save(); ir("estante", { o: d.o, l: d.l }, true); }); }, "red"));
@@ -517,7 +559,7 @@
       var rk = h("div", { "class": "n-rk" }), n = Math.max(1, u.o.lv || 1);
       for (var l = n; l >= 1; l--) (function (l) { var a = (u.o.prod && u.o.prod[l - 1]) || []; rk.appendChild(h("button", { "class": "n-lv", type: "button", "aria-label": "Nível " + A.nv(u.o, l), onclick: function () { u.l = l; ir("guardar", null, true); } }, [h("b", { text: A.nv(u.o, l) }), h("div", { "class": "vz" }, [pos(l, n) ? h("b", { text: pos(l, n) === "em cima" ? "Em cima. " : "Embaixo. " }) : null, a.length ? a.map(function (t) { return VM.pp(t).nome; }).join(", ") : "Vazio"])])); })(l);
       corpo.appendChild(rk); pe.appendChild(bt("Trocar estante", function () { u.o = null; ir("guardar", null, true); }));
-      return { t: "Em qual nível?", s: "Estante " + A.short(u.o) + ". " + u.p.d };
+      return { t: "Em qual nível?", s: tipoN(u.o) + ". " + u.p.d };
     }
     corpo.appendChild(h("div", { "class": "n-pl xl", text: ender(u.o, u.l) }));
     var som = h("p", { "class": "n-un", "aria-live": "polite" });
@@ -541,12 +583,12 @@
     var c = h("div", { "class": "svcam" }), cx = h("div", { "class": "n-cam" }, [c]); corpo.insertBefore(cx, corpo.firstChild); cam = A.camStart(c, function (x) { A.beep(); fn(x); });
     var m = c.querySelector(".svst"), ve = function () { cx.classList.toggle("sem", /bloqueada|Não achei câmera|não libera|Não consegui|Sem internet/.test(m.textContent)); }; if (m) { new MutationObserver(ve).observe(m, { childList: true, characterData: true, subtree: true }); ve(); }
   }
-  function acharOuBipar(pega, lido) {
+  function acharOuBipar(pega, lido, rot) {
     var out = h("div", { "class": "n-ls" }), i = h("input", { "class": "n-tx", type: "search", placeholder: "Ou digite o nome ou o código", "aria-label": "Nome ou código do produto", autocomplete: "off" }), t = 0;
     function mostra(l, dica) { out.replaceChildren(); if (dica) out.appendChild(h("p", { "class": "n-mt", text: dica })); l.forEach(function (p) { var w = lugares(p)[0]; out.appendChild(linha(w && w.o, w && w.l, p.d, p.c, function () { pega(p); })); }); }
     function codigo(c) {
       A.catLoad(function () {
-        var x = A.locFrom(c); if (x) { ir("estante", { o: x.o, l: x.l }); return; }
+        var x = A.locFrom(c); if (x) { if (rot) rot(x); else ir("estante", { o: x.o, l: x.l }); return; }
         var r = doCodigo(c); delete i.dataset.novo; if (r.p) { pega(r.p); return; }
         if (r.l && r.l.length) { i.dataset.novo = c; mostra(r.l, (r.web ? "Nas lojas, o " + c + " é: " + r.web + ". Qual destes é ele no seu cadastro?" : "Qual destes é o " + c + "?") + " Toque no certo e o app lembra. Se não for nenhum, digite o nome acima."); return; }
         anota(c); i.dataset.novo = c;
@@ -634,7 +676,7 @@
     g("Dados", [acao("entra", "Trazer pedidos", "", function () { ir("importar"); }), window.VEstoque ? acao("caixa", "Estoque do Omie", window.VEstoque.when() || "Abra a planilha exportada do Omie", function () { f.click(); }) : null, acao("disco", "Baixar backup", "Guarde uma cópia toda semana", function () { cl("bBak"); aviso("Backup baixado."); }), acao("sai", "Restaurar backup", "", function () { cl("bRst"); })]);
     var nf = Object.keys(faltam()).length, na = Object.keys(alias()).length;
     if (nf || na) g("Códigos de barras", [acao("bipar", "Códigos que faltam no Omie", junta([nf ? pl(nf, "sem cadastro", "sem cadastro") : "", na ? pl(na, "aprendido", "aprendidos") : ""]), function () { ir("codigos"); })]);
-    g("Estantes", [acao("num", "Numerar estantes", "Dar número e letra a cada estante", function () { window.VNum.open(); }), acao("print", "Imprimir etiquetas", "", function () { A.printLabels(); })]);
+    g("Estantes", [acao("jornada", "Registrar estantes", (function () { var c = jConta(jLe()); return c.f + " de " + c.t + " níveis prontos"; })(), function () { ir("jornada", { ir: 1 }); }), acao("palete", "Pallets no chão", "Usar um pallet como lugar", function () { ir("pallets"); }), acao("num", "Numerar estantes", "Dar número e letra a cada estante", function () { window.VNum.open(); }), acao("print", "Imprimir etiquetas", "", function () { A.printLabels(); })]);
     g("Aparelho", [document.getElementById("nAvisos") ? acao("sino", "Avisos", "", function () { cl("nAvisos"); }) : null, acao("sol", "Modo sol", raiz.classList.contains("sol") ? "Ligado" : "Mais contraste para usar na rua", function () { cl("solBtn"); ir("mais", null, true); }), acao("lapis", "Editor do mapa", "Mudar estantes de lugar", function () { raiz.classList.remove("novo"); A.go("Map"); })]);
     return { t: "Mais", tam: "full" };
   };
@@ -651,13 +693,188 @@
     return { t: "Códigos que faltam no Omie", tam: "full" };
   };
 
+
+  /* ---------- fotos (produto e nível), guardadas no aparelho ---------- */
+  var FDB = null, FURL = {};
+  function fdb() { return FDB || (FDB = new Promise(function (ok, no) { try { var r = indexedDB.open("vimad-fotos", 1); r.onupgradeneeded = function () { r.result.createObjectStore("f"); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { FDB = null; no(r.error); }; } catch (e) { FDB = null; no(e); } })); }
+  function fput(k, b) { return fdb().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction("f", "readwrite"); t.objectStore("f").put(b, k); t.oncomplete = function () { ok(); }; t.onerror = function () { no(t.error); }; }); }); }
+  function fget(k) { return fdb().then(function (d) { return new Promise(function (ok) { var q = d.transaction("f").objectStore("f").get(k); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
+  function chaveF(nome, cod) { return "p:" + (A.an(cod) || String(nome || "").toLowerCase().trim()); }
+  function chaveN(o, l) { return "n:" + o.id + ":" + l; }
+  /* img que aparece sozinha quando a foto existe */
+  function foto(k, cls, web) {
+    var im = h("img", { "class": cls || "n-fo", alt: "", hidden: "", decoding: "async", loading: "lazy" });
+    function poeSrc(u) { im.src = u; im.hidden = false; }
+    im.onerror = function () { im.hidden = true; };
+    if (FURL[k]) poeSrc(FURL[k]); else if (FURL[k] === null) { if (web) poeSrc(web); } else fget(k).then(function (b) { if (!b) { FURL[k] = null; if (web) poeSrc(web); return; } FURL[k] = URL.createObjectURL(b); poeSrc(FURL[k]); });
+    return im;
+  }
+  function guardaFoto(k, b) { if (!b) return Promise.resolve(false); if (FURL[k]) URL.revokeObjectURL(FURL[k]); FURL[k] = URL.createObjectURL(b); return fput(k, b).then(function () { return true; }, function () { return false; }); }
+  function reduz(src, w0, h0, max) { var s = Math.min(1, max / Math.max(w0, h0)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w0 * s)); c.height = Math.max(1, Math.round(h0 * s)); c.getContext("2d").drawImage(src, 0, 0, c.width, c.height); return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, "image/jpeg", 0.72); }); }
+  /* foto do que a câmera aberta está vendo agora, sem abrir outra tela */
+  function retrato(max) { var v = corpo.querySelector(".svcam video"); if (!v || !v.videoWidth) return Promise.resolve(null); return reduz(v, v.videoWidth, v.videoHeight, max); }
+  /* foto pelo seletor do aparelho (quando a câmera não está aberta) */
+  function fotoArq(max, fn) {
+    var f = h("input", { type: "file", accept: "image/*", capture: "environment", hidden: "" });
+    f.onchange = function () { var a = f.files && f.files[0]; f.remove(); if (!a) return; var u = URL.createObjectURL(a), im = new Image(); im.onload = function () { reduz(im, im.naturalWidth, im.naturalHeight, max).then(function (b) { URL.revokeObjectURL(u); fn(b); }); }; im.onerror = function () { URL.revokeObjectURL(u); aviso("Não consegui abrir essa foto."); }; im.src = u; };
+    document.body.appendChild(f); f.click();
+  }
+  function btFoto(k, t, max, depois) { return bt(t, function () { fotoArq(max, function (b) { guardaFoto(k, b).then(function (ok) { aviso(ok ? "Foto guardada neste aparelho." : "Não consegui guardar a foto."); if (depois) depois(); }); }); }); }
+
+  /* ---------- jornada de registro: estante por estante, nível por nível ---------- */
+  var JK = "vimad-jornada-v1";
+  function jLe() { try { var j = JSON.parse(localStorage.getItem(JK)); if (j && j.feito) return j; } catch (e) {} return { feito: {} }; }
+  function jGrava(j) { try { localStorage.setItem(JK, JSON.stringify(j)); } catch (e) {} }
+  function jOrdem() { return estantes().sort(function (a, b) { return A.short(a).localeCompare(A.short(b), "pt-BR", { numeric: true }); }); }
+  function nivs(o) { return Math.max(1, o.lv || 1); }
+  function jConta(j, so) { var t = 0, f = 0; (so ? [so] : estantes()).forEach(function (o) { var n = nivs(o); t += n; for (var l = 1; l <= n; l++) if (j.feito[o.id + ":" + l]) f++; }); return { t: t, f: f }; }
+  /* próximo nível sem fazer: primeiro acima nesta estante, depois as estantes seguintes */
+  function jProx(j, o, l) {
+    var L = jOrdem(), i = o ? L.indexOf(o) : 0, k, s;
+    if (o) for (k = l + 1; k <= nivs(o); k++) if (!j.feito[o.id + ":" + k]) return { o: o, l: k };
+    for (s = o ? 1 : 0; s <= L.length; s++) { var e = L[((i < 0 ? 0 : i) + s) % L.length]; if (!e) break; for (k = 1; k <= nivs(e); k++) if (!j.feito[e.id + ":" + k]) return { o: e, l: k }; }
+    return null;
+  }
+  function jAtual(j) { var o = j.o && estantes().filter(function (e) { return e.id === j.o; })[0]; if (o && j.l >= 1 && j.l <= nivs(o)) return { o: o, l: j.l }; return null; }
+  function jVai(o, l) { var j = jLe(); j.o = o.id; j.l = l; jGrava(j); }
+  function primeiroLivre(o) { var j = jLe(); for (var l = 1; l <= nivs(o); l++) if (!j.feito[o.id + ":" + l]) return l; return 1; }
+  function mesmo(t, p) { var q = VM.pp(t); return p.c ? A.an(q.cod) === A.an(p.c) : q.nome === p.d; }
+
+  TELAS.jornada = function (d) {
+    var j = jLe(), L = jOrdem();
+    if (!L.length) { corpo.appendChild(h("p", { "class": "n-mt", text: "Ainda não há estantes no mapa." })); return { t: "Registrar estantes" }; }
+
+    /* escolher por onde começar */
+    if (d.escolher) {
+      var ls = h("div", { "class": "n-ls" });
+      L.forEach(function (o) { var c = jConta(j, o); ls.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { jVai(o, primeiroLivre(o)); S.hist = []; ir("jornada", { ir: 1 }, true); } }, [h("span", { "class": "n-pl" + (c.f === c.t ? " ok" : ""), text: A.short(o) }), h("span", { "class": "t" }, [c.f === c.t ? "Pronta" : c.f ? c.f + " de " + c.t + " níveis prontos" : "Começar", h("small", { text: pl(((o.prod || []).reduce(function (a, x) { return a + (x ? x.length : 0); }, 0)), "produto", "produtos") + " no mapa" })]), ic("seta", 20)])); });
+      corpo.appendChild(ls);
+      return { t: "Por qual estante?", s: "Toque na estante onde você está", tam: "full" };
+    }
+
+    var at = jAtual(j);
+    if (!at) { var px = jProx(j, null, 0); if (px) { jVai(px.o, px.l); at = px; } }
+    var tot = jConta(j);
+    if (!at || d.fim) {
+      corpo.appendChild(h("p", { "class": "n-ok", text: "Todos os " + tot.t + " níveis foram registrados." }));
+      pe.appendChild(bt("Revisar de novo", function () { jGrava({ feito: {} }); ir("jornada", { ir: 1 }, true); }));
+      pe.appendChild(bt("Pronto", function () { ir("inicio"); }, "pri"));
+      return { t: "Depósito registrado" };
+    }
+    var o = at.o, l = at.l, n = nivs(o);
+    S.on = o.id; S.nv = l;
+
+    /* indo até a estante: mapa com o caminho, câmera fechada */
+    if (d.ir) {
+      var c0 = caminho(o); S.path = c0.p;
+      corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(o, l) }), h("p", { "class": "n-mt", text: "uns " + c0.m + " m da entrada" })]));
+      corpo.appendChild(h("p", { text: "Vá até " + (ePal(o) ? "o pallet " : "a estante ") + A.short(o) + ". Comece pelo nível " + A.nv(o, l) + (l === 1 ? ", o de baixo" : "") + ", da esquerda para a direita." }));
+      corpo.appendChild(frente(o, l));
+      corpo.appendChild(h("div", { "class": "n-pr", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": tot.t, "aria-valuenow": tot.f, "aria-label": "Níveis prontos" }, [h("i", { style: "transform:scaleX(" + (tot.t ? tot.f / tot.t : 0) + ")" })]));
+      corpo.appendChild(h("p", { "class": "n-mt", text: tot.f + " de " + tot.t + " níveis prontos no depósito" }));
+      pe.appendChild(bt("Outra estante", function () { ir("jornada", { escolher: 1 }); }));
+      pe.appendChild(bt("Cheguei, bipar", function () { ir("jornada", null, true); }, "pri"));
+      return { t: "Agora " + (ePal(o) ? "o " : "a ") + tipoN(o).toLowerCase().replace(/ (\S+)$/, function (m) { return m.toUpperCase(); }), s: tot.f ? "Continue de onde parou" : "Uma estante de cada vez", tam: "half" };
+    }
+
+    /* bipando: câmera em cima, nível de frente da esquerda para a direita */
+    var faixa = h("div", { "class": "n-jt", role: "list", "aria-label": "Produtos do nível, da esquerda para a direita" }), msg = h("div", { "class": "n-jm", "aria-live": "polite" }), ult = null;
+    function desenha(nova) {
+      var a = (o.prod && o.prod[l - 1]) || []; faixa.replaceChildren();
+      if (!a.length) { faixa.appendChild(h("div", { "class": "vz", text: "Nada ainda. Bipe o primeiro produto da esquerda." })); return; }
+      a.forEach(function (t, i) { var p = VM.pp(t), q = VM.ql(p); faixa.appendChild(h("button", { "class": "n-jb" + (t === nova ? " nv" : ""), type: "button", role: "listitem", "aria-label": "Posição " + (i + 1) + ": " + p.nome, onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [h("i", { text: i + 1 }), foto(chaveF(p.nome, p.cod)), h("span", { text: p.nome }), q ? h("small", { text: q }) : null])); });
+      setTimeout(function () { faixa.scrollLeft = faixa.scrollWidth; }, 0);
+    }
+    function diz(t, cls, bts) { msg.replaceChildren(h("div", { "class": "n-jc" + (cls ? " " + cls : "") }, [h("p", { text: t }), bts && bts.length ? h("div", { "class": "n-rw" }, bts) : null])); }
+    function botaoFoto(p) { return bt("Foto", function () { retrato(480).then(function (b) { if (!b) { aviso("Abra a câmera para tirar a foto."); return; } guardaFoto(chaveF(p.d, p.c), b).then(function (ok) { desenha(); aviso(ok ? "Foto guardada." : "Não consegui guardar a foto."); }); }); }); }
+    function desfazer(fotos, txt) { return function () { fotos.forEach(function (f) { f[0].prod = JSON.parse(f[1]); }); VM.save(); desenha(); diz(txt || "Desfeito."); }; }
+    function poeAqui(p) {
+      var bx = corpo.querySelector("input.n-tx"); if (bx && bx.value) { bx.value = ""; var lr = bx.nextElementSibling; if (lr) lr.replaceChildren(); }
+      var a = (o.prod && o.prod[l - 1]) || [], ja = a.filter(function (t) { return mesmo(t, p); })[0];
+      if (ja) { diz("Já está aqui, na posição " + (a.indexOf(ja) + 1) + ": " + p.d + ".", "", [botaoFoto(p)]); desenha(ja); return; }
+      var w = A.whereIs(p, p.c).filter(function (x) { return !(x.o === o && x.l === l); }), antes = [[o, JSON.stringify(o.prod || [])]];
+      function poe1(t, txt) { poe(o, l, t); VM.save(); ult = t; desenha(t); var pos = o.prod[l - 1].length; diz("Posição " + pos + ": " + txt + ". Bipe o próximo, à direita.", "ok", [botaoFoto(p), bt("Desfazer", desfazer(antes))]); }
+      if (!w.length) { poe1(VM.fp({ nome: p.d, cod: p.c || "" }), p.d); return; }
+      A.beep(false);
+      diz(p.d + " já está no mapa em " + w.map(function (x) { return ender(x.o, x.l); }).filter(function (v, i, s) { return s.indexOf(v) === i; }).join(", ") + ". Ficou só aqui ou está nos dois lugares?", "al", [
+        bt("Mudou pra cá", function () { w.forEach(function (x) { if (x.o !== o) antes.push([x.o, JSON.stringify(x.o.prod)]); }); var t = w[0].t; w.forEach(function (x) { tira(x.o, x.l, x.t); }); poe1(t, p.d + " (mudou de lugar)"); }, "pri"),
+        bt("Está nos dois", function () { poe1(VM.fp({ nome: p.d, cod: p.c || "" }), p.d); })]);
+    }
+    acharOuBipar(poeAqui, null, function (x) { if (x.o === o && x.l === l) { diz("Você está em " + ender(o, l) + ". Pode bipar os produtos, da esquerda para a direita.", "ok"); return; } jVai(x.o, x.l); ir("jornada", null, true); aviso(tipoN(x.o) + ", nível " + A.nv(x.o, x.l) + "."); });
+    var topo = h("div", { "class": "n-jr" }, [
+      h("div", { "class": "n-jl" }, [h("span", { text: "Esquerda" }), h("span", { text: "Direita" })]), faixa, msg]);
+    corpo.insertBefore(topo, corpo.children[1] || null);
+    corpo.appendChild(h("p", { "class": "n-h", text: "Onde você está" }));
+    corpo.appendChild(frente(o, l));
+    var fn = foto(chaveN(o, l), "n-fn"); corpo.appendChild(fn);
+    desenha();
+
+    function avanca(ok) {
+      var jj = jLe(); if (ok) jj.feito[o.id + ":" + l] = Date.now(); else delete jj.feito[o.id + ":" + l];
+      var nx = jProx(jj, o, l); if (!nx) { jj.o = null; jj.l = null; jGrava(jj); ir("jornada", { fim: 1 }, true); return; }
+      jj.o = nx.o.id; jj.l = nx.l; jGrava(jj);
+      if (nx.o !== o) { ir("jornada", { ir: 1 }, true); aviso(tipoN(o) + (ePal(o) ? " pronto." : " pronta.")); }
+      else { ir("jornada", null, true); aviso((ok ? "Nível " + A.nv(o, l) + " pronto. " : "") + "Agora o nível " + A.nv(o, nx.l) + (nx.l > l ? ", logo acima" : "") + "."); }
+    }
+    function rodape() {
+      pe.replaceChildren(bt("Pular", function () { avanca(false); }), bt("Terminei o nível " + A.nv(o, l), pergunta, "pri"));
+    }
+    function pergunta() {
+      var a = (o.prod && o.prod[l - 1]) || [];
+      diz(a.length ? "Olhou até o canto da direita? Tem mais alguma coisa no nível " + A.nv(o, l) + "?" : "O nível " + A.nv(o, l) + " está vazio mesmo?", "", [
+        bt("Foto do nível inteiro", function () { retrato(1280).then(function (b) { if (!b) { aviso("Abra a câmera para tirar a foto."); return; } guardaFoto(chaveN(o, l), b).then(function (k) { aviso(k ? "Foto do nível guardada." : "Não consegui guardar a foto."); fn.replaceWith(fn = foto(chaveN(o, l), "n-fn")); }); }); })]);
+      pe.replaceChildren(bt(a.length ? "Tem mais" : "Não, tem coisa", function () { msg.replaceChildren(); rodape(); }), bt(a.length ? "Não tem, próximo" : "Vazio, próximo", function () { avanca(true); }, "pri"));
+    }
+    rodape();
+    return { t: tipoN(o) + (n > 1 ? " · nível " + A.nv(o, l) : ""), s: "Nível " + l + " de " + n + (n > 1 && l === 1 ? ", o de baixo" : n > 1 && l === n ? ", o de cima" : "") + " · " + tot.f + " de " + tot.t + " prontos", tam: "full" };
+  };
+
+  /* ---------- pallets no chão: só vira lugar quando a pessoa pede ---------- */
+  function ePal(o) { return o && o.t === "pallet"; }
+  function tipoN(o) { return (ePal(o) ? "Pallet " : "Estante ") + A.short(o); }
+  function palLivres() { return A.S().objs.filter(function (o) { return ePal(o) && !o.prod && o.x > -2; }); }
+  function palNovoId() { var s = A.S(), m = 0; s.objs.forEach(function (o) { if (+o.id > m) m = +o.id; }); if (s.n != null && s.n > m) m = s.n; s.n = m + 1; return m + 1; }
+  function palTag() { var usados = {}; A.S().objs.forEach(function (o) { if (o.tg) usados[String(o.tg).toUpperCase()] = 1; }); for (var i = 1; ; i++) if (!usados["P" + i]) return "P" + i; }
+  /* um pallet do mapa vira lugar: ganha etiqueta P1, P2... e um nível */
+  function palUsa(o) { var ant = JSON.stringify({ tg: o.tg, lv: o.lv, prod: o.prod }); if (!o.tg) { o.tg = palTag(); o.ptg = 1; } o.lv = 1; if (!o.prod) o.prod = [[]]; VM.save(); return function () { var a = JSON.parse(ant); o.tg = a.tg; o.lv = a.lv; if (a.prod) o.prod = a.prod; else delete o.prod; if (!o.tg) { delete o.tg; delete o.ptg; } if (a.lv == null) delete o.lv; VM.save(); }; }
+  function palCria(x, y) {
+    var t = palTag(), o = { id: palNovoId(), t: "pallet", n: "Pallet " + t, tg: t, x: Math.round((x - 0.6) * 100) / 100, y: Math.round((y - 0.5) * 100) / 100, w: 1.2, h: 1, alt: 1.2, lv: 1, prod: [[]], novo: 1 };
+    A.S().objs.push(o); VM.save(); return o;
+  }
+  /* pallet criado aqui sai do mapa; pallet que já estava desenhado só deixa de ser lugar */
+  function palTira(o) {
+    var s = A.S(), i = s.objs.indexOf(o); if (i < 0) return null;
+    if (o.novo) { s.objs.splice(i, 1); VM.save(); return function () { s.objs.splice(i, 0, o); VM.save(); }; }
+    var ant = { tg: o.tg, ptg: o.ptg, lv: o.lv, prod: o.prod }; delete o.prod; delete o.lv; if (o.ptg) { delete o.tg; delete o.ptg; } VM.save();
+    return function () { Object.keys(ant).forEach(function (k) { if (ant[k] !== undefined) o[k] = ant[k]; }); VM.save(); };
+  }
+
+  TELAS.pallets = function (d) {
+    var es = estantes().filter(ePal);
+    if (d.novo) {
+      S.palNovo = true;
+      corpo.appendChild(h("p", { text: "Toque no mapa, no lugar do chão onde está o pallet." }));
+      corpo.appendChild(h("p", { "class": "n-mt", text: "Ele entra com 1,2 m por 1 m. Para acertar o tamanho depois, use o Editor do mapa em Mais." }));
+      pe.appendChild(bt("Cancelar", function () { volta(); }));
+      return { t: "Onde fica o pallet?", tam: "min" };
+    }
+    corpo.appendChild(h("p", { "class": "n-mt", text: "Pallet no chão vira um lugar do mapa, como uma estante de um nível só. Fica no mapa até você tirar." }));
+    var ls = h("div", { "class": "n-ls" });
+    if (es.length) { ls.appendChild(h("p", { "class": "n-h", text: "Pallets em uso" })); es.forEach(function (o) { var q = ((o.prod && o.prod[0]) || []).length; ls.appendChild(linha(o, null, o.n, q ? pl(q, "produto", "produtos") : "Vazio", function () { ir("estante", { o: o, l: 1 }); })); }); }
+    var lv = palLivres();
+    if (lv.length) { ls.appendChild(h("p", { "class": "n-h", text: "Já desenhados no mapa (toque para usar)" })); lv.forEach(function (o) { ls.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { var u = palUsa(o); ir("estante", { o: o, l: 1 }); aviso(o.n + " agora é o lugar " + A.short(o) + ".", function () { u(); ir("pallets", null, true); }); } }, [h("span", { "class": "n-pl no", text: "Pallet" }), h("span", { "class": "t" }, [o.n, h("small", { text: "Tocar para guardar produtos nele" })]), ic("seta", 20)])); }); }
+    corpo.appendChild(ls);
+    pe.appendChild(bt("Novo pallet no mapa", function () { ir("pallets", { novo: 1 }); }, "pri"));
+    return { t: "Pallets no chão", s: es.length ? pl(es.length, "pallet em uso", "pallets em uso") : "Nenhum em uso", tam: "half" };
+  };
+
   /* ---------- eventos ---------- */
   var bT = 0;
   busca.oninput = function () { limpa.hidden = !busca.value; clearTimeout(bT); bT = setTimeout(function () { var q = busca.value.trim(); if (q.length < 2) { if (S.v === "busca") ir("inicio"); return; } ir("busca", { q: q }, S.v === "busca"); }, 140); };
   busca.onkeydown = function (e) { if (e.key === "Enter") { clearTimeout(bT); var q = busca.value.trim(); if (/^\d{8,14}$/.test(q)) A.catLoad(function () { var r = doCodigo(q); if (r.p) ir("produto", { p: r.p }); else ir("bipar", { c: q }); }); else if (q.length > 1) ir("busca", { q: q }, S.v === "busca"); busca.blur(); } };
   var os = VM.save, mT = 0; VM.save = function () { var r = os.apply(this, arguments); clearTimeout(mT); mT = setTimeout(function () { if (raiz.classList.contains("novo")) mapa(); }, 60); if (r === false) setTimeout(function () { aviso("Não salvou: a memória deste aparelho está cheia. Baixe o backup em Mais."); }, 80); return r; };
   var rT = 0, lw = 0; window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(function () { if (window.innerWidth !== lw || largo()) { lw = window.innerWidth; mapa(); foca(); } }, 120); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) para(); else if ((S.v === "bipar" || (S.v === "guardar" && S.put && !S.put.p)) && raiz.classList.contains("novo")) ir(S.v, null, true); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) para(); else if ((S.v === "bipar" || (S.v === "jornada" && atual && !(atual.d.ir || atual.d.fim || atual.d.escolher)) || (S.v === "guardar" && S.put && !S.put.p)) && raiz.classList.contains("novo")) ir(S.v, null, true); });
   A.catLoad(function () {});
   ir("inicio");
   window.VNovo = { ir: ir, S: S, aviso: aviso };
