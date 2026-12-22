@@ -1,5 +1,5 @@
 ﻿/* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v10";
+var VERSAO = "vimad-v11";
 var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json", "./guia.js", "./numerar.js", "./novo.js", "./estoque.js"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
 /* Leitor de texto das fotos (tesseract): cache proprio, sobrevive as atualizacoes do app. */
