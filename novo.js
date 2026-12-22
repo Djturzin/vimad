@@ -171,6 +171,7 @@
     ".n-jc .n-rw{flex-wrap:wrap;gap:var(--s2)}#app .n-jc .n-b{background:var(--w)}",
     ".n-ok{padding:var(--s4);border-radius:var(--r2);background:var(--gl);color:var(--g);font-weight:600}",
     "#app .n-pl.ok{background:var(--gl);color:var(--g)}",
+    "#app .n-pr{margin:0 0 var(--s2);font:700 24px/32px var(--f);font-variant-numeric:tabular-nums}",
     "#app .n-it img.n-fo{flex:none;width:48px;height:48px;object-fit:cover;border-radius:var(--r1)}",
     "#app img.n-fn{width:100%;max-height:200px;object-fit:cover;border-radius:var(--r2);margin-bottom:var(--s2)}",
     "#app img.n-fg{width:100%;max-height:240px;object-fit:contain;border-radius:var(--r2);background:var(--bg)}",
@@ -278,6 +279,11 @@
   }
   /* devolve como desfazer, sem mexer no que já estava pego */
   function marca(g, v) { var an = g.refs.map(function (r) { return [r.it, r.it.ok, r.it.falta]; }); g.refs.forEach(function (r) { r.it.ok = v; r.it.falta = 0; }); carimba(); selo(); return function () { an.forEach(function (x) { x[0].ok = x[1]; x[0].falta = x[2]; }); carimba(); selo(); }; }
+  /* preco de venda do Omie (precos.json: codigo -> [preco, foto]) */
+  var PR = null; (function () { try { fetch("precos.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { PR = j; if (atual && /^(busca|produto|estante)$/.test(atual.v)) ir(atual.v, atual.d, true); } }, function () {}); } catch (e) {} })();
+  function prDe(c) { if (!PR || !c) return null; var v = PR[c]; if (v) return v; var k = A.an(c); for (var x in PR) if (A.an(x) === k) return PR[x]; return null; }
+  function preco(c) { var v = prDe(c); return v && v[0] ? "R$ " + v[0].toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+,)/g, ".") : ""; }
+  function fotoWeb(c) { var v = prDe(c); return v && v[1] ? "https://http2.mlstatic.com/" + v[1] + "-F.jpg" : ""; }
   function omie(c) { var e = c && window.VEstoque ? window.VEstoque.get(c) : null; return e ? "Omie " + m2(e.disponivel) : ""; }
   function nomeN(o, l) { return tipoN(o) + ", nível " + A.nv(o, l) + (l === 1 ? ", o de baixo" : l === (o.lv || 1) ? ", o de cima" : ""); }
   var ALI = "vimad-eans-v1";
@@ -431,7 +437,7 @@
   function volta() { var a = S.hist.pop(); if (!a) { ir("inicio"); return; } ir(a.v, a.d, true); }
   function bt(t, fn, c) { return h("button", { "class": "n-b" + (c ? " " + c : ""), type: "button", text: t, onclick: fn }); }
   function acao(icone, t, s, fn, pri) { return h("button", { "class": "n-go" + (pri ? " pri" : ""), type: "button", onclick: fn }, [h("i", null, [ic(icone)]), h("span", null, [h("b", { text: t }), s ? h("small", { text: s }) : null]), ic("seta", 20)]); }
-  function linha(o, l, nome, sub, fn) { return h("button", { "class": "n-it", type: "button", onclick: fn }, [h("span", { "class": "n-pl" + (o ? "" : " no"), text: o ? ender(o, l) : "Sem lugar" }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null])]); }
+  function linha(o, l, nome, sub, fn, cod) { return h("button", { "class": "n-it", type: "button", onclick: fn }, [h("span", { "class": "n-pl" + (o ? "" : " no"), text: o ? ender(o, l) : "Sem lugar" }), h("span", { "class": "t" }, [nome, sub ? h("small", { text: sub }) : null]), cod !== undefined ? foto(chaveF(nome, cod), "n-fo", fotoWeb(cod)) : null]); }
   function junta(a) { return a.filter(Boolean).join(" · "); }
 
   TELAS.inicio = function () {
@@ -445,21 +451,23 @@
   };
 
   TELAS.busca = function (d) {
-    var q = d.q, m = A.find(q), ls = h("div", { "class": "n-ls" }), vistos = {};
+    var q = d.q, m = noNome(q, A.find(q)), ls = h("div", { "class": "n-ls" }), vistos = {};
     m.slice(0, 40).forEach(function (x) { vistos[x.o.id + ":" + x.l + ":" + x.t] = 1; ls.appendChild(linhaItem(x)); });
     corpo.appendChild(ls);
     A.catLoad(function () {
       if (atual.d !== d) return;
-      A.catFind(q, 12).forEach(function (p) {
+      A.catFind(q, 20, true).forEach(function (p) {
         var w = lugares(p);
-        if (!w.length) ls.appendChild(linha(null, 0, p.d, junta([p.c, omie(p.c)]), function () { ir("produto", { p: p }); }));
+        if (!w.length) ls.appendChild(linha(null, 0, p.d, junta([preco(p.c), p.c, omie(p.c)]), function () { ir("produto", { p: p }); }, p.c));
         else w.forEach(function (x) { var k = x.o.id + ":" + x.l + ":" + x.t; if (!vistos[k]) { vistos[k] = 1; ls.insertBefore(linhaItem(x), ls.querySelector(".no") ? ls.querySelector(".no").parentNode : null); } });
       });
       if (!ls.firstChild) { corpo.appendChild(h("p", { "class": "n-mt", text: "Nada parecido com “" + q + "”. Tente só uma parte do nome ou o código." })); corpo.appendChild(bt("Bipar o produto", function () { ir("bipar"); })); }
     });
     return { t: "Resultado da busca", tam: "full" };
   };
-  function linhaItem(x) { var p = VM.pp(x.t); return linha(x.o, x.l, p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]), function () { ir("produto", { p: { d: p.nome, c: p.cod }, x: x }); }); }
+  function linhaItem(x) { var p = VM.pp(x.t); return linha(x.o, x.l, p.nome, junta([preco(p.cod), p.cod, VM.ql(p), omie(p.cod)]), function () { ir("produto", { p: { d: p.nome, c: p.cod }, x: x }); }, p.cod || ""); }
+  /* busca: primeiro quem tem o texto no nome, depois quem so bate no codigo */
+  function noNome(q, m) { var ws = String(q).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean); function n(x) { var t = VM.pp(x.t).nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return ws.every(function (w) { return t.indexOf(w) >= 0; }) ? 0 : 1; } return m.map(function (x, i) { return [n(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; }); }
 
   function caminho(o) { var r = G._caminho(A.S(), S.pos && S.v === "guia" ? S.pos : [A.GATE.x, A.GATE.y - 0.2], o), m = 0; for (var i = 1; i < r.p.length; i++) m += Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]); return { p: r.p, ok: r.ok, m: Math.max(1, Math.round(m)) }; }
   function pos(l, n) { return n < 2 ? "" : l === n ? "em cima" : l === 1 ? "embaixo" : ""; }
@@ -474,14 +482,17 @@
     if (d.x && d.x.o.prod && (d.x.o.prod[d.x.l - 1] || []).indexOf(d.x.t) >= 0) { x = d.x; w = [x].concat(w.filter(function (y) { return !(y.o.id === x.o.id && y.l === x.l && y.t === x.t); })); }
     if (!x) {
       corpo.appendChild(h("p", { "class": "n-al", text: "Ainda não tem lugar no mapa. Se achou o produto, guarde aqui e da próxima vez o app mostra onde está." }));
+      if (preco(p.c)) corpo.appendChild(h("p", { "class": "n-pr", text: preco(p.c) }));
       corpo.appendChild(h("p", { "class": "n-mt", text: junta([p.c ? "Código " + p.c : "", omie(p.c)]) }));
+      corpo.appendChild(foto(chaveF(p.d, p.c), "n-fg", fotoWeb(p.c)));
       pe.appendChild(bt("Definir o lugar", function () { S.put = { p: p }; ir("guardar"); }, "pri"));
       return { t: p.d };
     }
     S.on = x.o.id; S.nv = x.l; var i = VM.pp(x.t), c = caminho(x.o); S.path = c.p;
     corpo.appendChild(h("div", { "class": "n-rw" }, [h("div", { "class": "n-pl xl", text: ender(x.o, x.l) }), h("p", { "class": "n-mt", text: "uns " + c.m + " m da entrada" })]));
+    if (preco(i.cod)) corpo.appendChild(h("p", { "class": "n-pr", text: preco(i.cod) }));
     var inf = junta([i.cod ? "Código " + i.cod : "", VM.ql(i), omie(i.cod)]); if (inf) corpo.appendChild(h("p", { "class": "n-mt", text: inf }));
-    corpo.appendChild(foto(chaveF(i.nome, i.cod), "n-fg"));
+    corpo.appendChild(foto(chaveF(i.nome, i.cod), "n-fg", fotoWeb(i.cod)));
     corpo.appendChild(frente(x.o, x.l));
     if (w.length > 1) { corpo.appendChild(h("p", { "class": "n-h", text: "Também está em" })); var ls = h("div", { "class": "n-ls" }); w.slice(1).forEach(function (y) { ls.appendChild(linhaItem(y)); }); corpo.appendChild(ls); }
     pe.appendChild(bt("Quantidade", function () { ir("editar", { o: x.o, l: x.l, t: x.t }); }));
@@ -493,7 +504,7 @@
     var o = d.o, n = Math.max(1, o.lv || 1), rk = h("div", { "class": "n-rk" }), tot = 0; S.on = o.id; S.nv = d.l || null;
     for (var l = n; l >= 1; l--) (function (l) {
       var a = (o.prod && o.prod[l - 1]) || [], c = h("div"); tot += a.length;
-      c.appendChild(foto(chaveN(o, l), "n-fn")); a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [foto(chaveF(p.nome, p.cod)), h("span", { "class": "t" }, [p.nome, junta([p.cod, VM.ql(p), omie(p.cod)]) ? h("small", { text: junta([p.cod, VM.ql(p), omie(p.cod)]) }) : null]), ic("lapis", 18)])); });
+      c.appendChild(foto(chaveN(o, l), "n-fn")); a.forEach(function (t) { var p = VM.pp(t); c.appendChild(h("button", { "class": "n-it", type: "button", onclick: function () { ir("editar", { o: o, l: l, t: t }); } }, [foto(chaveF(p.nome, p.cod), "n-fo", fotoWeb(p.cod)), h("span", { "class": "t" }, [p.nome, h("small", { text: junta([preco(p.cod), p.cod, VM.ql(p), omie(p.cod)]) })]), ic("lapis", 18)])); });
       if (!a.length) c.appendChild(h("div", { "class": "vz", text: "Vazio" }));
       rk.appendChild(h("div", { "class": "n-lv" + (d.l === l ? " on" : "") }, [h("b", { text: A.nv(o, l) }), c]));
     })(l);
@@ -691,10 +702,11 @@
   function chaveF(nome, cod) { return "p:" + (A.an(cod) || String(nome || "").toLowerCase().trim()); }
   function chaveN(o, l) { return "n:" + o.id + ":" + l; }
   /* img que aparece sozinha quando a foto existe */
-  function foto(k, cls) {
-    var im = h("img", { "class": cls || "n-fo", alt: "", hidden: "", decoding: "async" });
+  function foto(k, cls, web) {
+    var im = h("img", { "class": cls || "n-fo", alt: "", hidden: "", decoding: "async", loading: "lazy" });
     function poeSrc(u) { im.src = u; im.hidden = false; }
-    if (FURL[k]) poeSrc(FURL[k]); else if (FURL[k] !== null) fget(k).then(function (b) { if (!b) { FURL[k] = null; return; } FURL[k] = URL.createObjectURL(b); poeSrc(FURL[k]); });
+    im.onerror = function () { im.hidden = true; };
+    if (FURL[k]) poeSrc(FURL[k]); else if (FURL[k] === null) { if (web) poeSrc(web); } else fget(k).then(function (b) { if (!b) { FURL[k] = null; if (web) poeSrc(web); return; } FURL[k] = URL.createObjectURL(b); poeSrc(FURL[k]); });
     return im;
   }
   function guardaFoto(k, b) { if (!b) return Promise.resolve(false); if (FURL[k]) URL.revokeObjectURL(FURL[k]); FURL[k] = URL.createObjectURL(b); return fput(k, b).then(function () { return true; }, function () { return false; }); }

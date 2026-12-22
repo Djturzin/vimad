@@ -1173,19 +1173,20 @@ function catSc(qt,r2,qa){var sum=0,hit=0,k,j;
  if(hit<Math.ceil(qt.length*.6))return-1;
  var sc=sum/qt.length-.01*Math.max(0,r2.n-qt.length)+(qa.length>=5&&r2.da.indexOf(qa)>=0?.3:0);
  if(/zzz|inativ/.test(r2.da.slice(0,8)))sc-=.5;return sc}
-function catFind(q,n){var L=CAT.d;if(!L||!q)return[];var qa=cAl(q),out=[],i,hasD=/\d/.test(q),strong=false;
+function catFind(q,n,nomes){var L=CAT.d;if(!L||!q)return[];var qa=cAl(q),out=[],i,hasD=/\d/.test(q),strong=false;
  if(qa.length>=4){for(i=0;i<L.length;i++){var r=L[i],s=0;
    if(r.ca===qa||r.ea===qa)s=100;else if(r.ca.indexOf(qa)===0||r.ea.indexOf(qa)===0)s=90;
    else if(hasD&&qa.length>=5&&(r.ca.indexOf(qa)>0||r.ea.indexOf(qa)>0))s=70;
    else if(hasD&&qa.length>=6&&(cLev(qa,r.ca.slice(0,qa.length),1)<=1||(r.ea&&cLev(qa,r.ea.slice(0,qa.length),1)<=1)))s=55;
-   if(s){out.push({r:r,s:10+s/100});if(s>=70)strong=true}}
-  if(strong)out=out.filter(function(x){return x.s>=10.7})}
+   if(s){out.push({r:r,s:10+s/100,k:1});if(s>=70)strong=true}}
+  if(strong&&!nomes)out=out.filter(function(x){return x.s>=10.7})}
  var qt=cTok(q),q2=cJoin(qt),seen={};
- out.forEach(function(x){seen[x.r.c+"|"+x.r.d]=1});
- for(i=0;i<L.length&&qt.length;i++){var r2=L[i];if(seen[r2.c+"|"+r2.d])continue;
+ out.forEach(function(x){seen[x.r.c+"|"+x.r.d]=x});
+ for(i=0;i<L.length&&qt.length;i++){var r2=L[i],ja=seen[r2.c+"|"+r2.d];if(ja&&!nomes)continue;
   var sc=catSc(qt,r2,qa);if(q2.length!==qt.length){var s2=catSc(q2,r2,qa);if(s2>sc)sc=s2}
-  if(sc>=.45)out.push({r:r2,s:sc})}
- out.sort(function(a,b){return b.s-a.s||a.r.d.length-b.r.d.length});return out.slice(0,n||6).map(function(x){return x.r})}
+  if(sc>=.45){if(ja){ja.k=0;ja.s=sc}else out.push({r:r2,s:sc,k:0})}}
+ /* nomes: quem bate no nome vem antes de quem so bate no codigo */
+ out.sort(function(a,b){return (nomes?(a.k||0)-(b.k||0):0)||b.s-a.s||a.r.d.length-b.r.d.length});return out.slice(0,n||6).map(function(x){return x.r})}
 /* cadastro de produtos: carga e tela */
 (function(){var st=document.createElement("style");st.textContent=".cat{display:flex;flex-direction:column;gap:6px;margin:6px 0}.catr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 12px;text-align:left;font:inherit;border:2px solid var(--ink,#16181A);border-radius:10px;background:var(--paper,#fff);color:var(--ink,#16181A);cursor:pointer}.catr b{font-size:15px;line-height:1.25;font-weight:700}.catr span{font-size:13px;opacity:.8}.catb{margin:8px 0}.catb input[type=search]{width:100%;min-height:48px;font-size:16px;box-sizing:border-box}.catn{font-size:14px;margin:4px 0}";document.head.appendChild(st)})();
 function catRaw(list){var o=[];(list||[]).forEach(function(r){if(r&&r[0])o.push([String(r[0]),String(r[1]||""),String(r[2]||""),String(r[3]||"")])});return o}
