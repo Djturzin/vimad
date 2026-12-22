@@ -1,5 +1,5 @@
 ﻿/* VIMAD: cache para uso offline. Troque VERSAO a cada atualizacao do index.html. */
-var VERSAO = "vimad-v12";
+var VERSAO = "vimad-v13";
 var BASE = ["./", "./index.html", "./avisos-modulo.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./catalogo.json", "./guia.js", "./numerar.js", "./mapa3d.js", "./novo.js", "./estoque.js"];
 /* Dados vivos do notebook: nunca cachear (senao o painel mostra pedido velho). */
 /* Leitor de texto das fotos (tesseract): cache proprio, sobrevive as atualizacoes do app. */
@@ -11,7 +11,7 @@ var ZX = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
 function leitor() { return caches.open("vimad-ocr").then(function (c) { return c.match(ZX).then(function (h) { return h || fetch(ZX).then(function (r) { if (r.ok) return c.put(ZX, r); }); }); }).catch(function () {}); }
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(leitor).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(leitor).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
