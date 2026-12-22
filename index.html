@@ -951,7 +951,7 @@ function detail(){var d=$("detail");d.replaceChildren();var x=st.sel;
  card.appendChild(h("div",null,[h("span",{"class":"pill",text:metros(o)}),h("span",{"class":"pill",text:(o.lv||1)+" níveis"})].concat(x.l?pillsP(x.t):[])));
  card.appendChild(h("h4",{text:"Na estante (nível 1 é o de baixo)"}));card.appendChild(elev(o,x.l,x.t));
  card.appendChild(h("h4",{text:"Onde fica na entrada"}));card.appendChild(entMap({hl:[o.id],stops:[o]}));
- card.appendChild(h("div",{"class":"btns"},[h("button",{"class":"btn pri sm",text:"Entrar na estante",onclick:function(){svOpen(o,x.l||null,false)}}),h("button",{"class":"btn sm",text:"Corrigir esta estante",onclick:function(){go("Map");VMc.focus(o)}})]));
+ card.appendChild(h("div",{"class":"btns"},[h("button",{"class":"btn pri sm",text:"Me levar até lá",onclick:function(){if(window.VGuia)window.VGuia.open([{o:o,l:x.l||null,nome:x.l?VMc.pp(x.t).nome:o.n}])}}),h("button",{"class":"btn sm",text:"Entrar na estante",onclick:function(){svOpen(o,x.l||null,false)}}),h("button",{"class":"btn sm",text:"Corrigir esta estante",onclick:function(){go("Map");VMc.focus(o)}})]));
  d.appendChild(card)}
 function place(){var d=$("detail"),wide=window.matchMedia("(min-width:900px)").matches;
  if(wide){$("colr").appendChild(d);d.hidden=false}
@@ -1395,6 +1395,7 @@ function scanOnce(cb){var ov=h("div",{"class":"shv",role:"dialog","aria-modal":"
  ov.appendChild(inn);document.body.appendChild(ov);document.documentElement.style.overflow="hidden";
  api=camStart(cam,function(code){beep();end(code)})}
 
+function omieTx(cod){var e=cod&&window.VEstoque?window.VEstoque.get(cod):null;return e?"Omie: "+String(e.disponivel).replace(".",","):""}
 /* vista de dentro da estante */
 var SV=null;
 function svList(){return locs().filter(function(o){return o.t==="estante"||(o.prod&&o.prod.some(function(a){return a&&a.length}))}).sort(function(a,b){return dist(a)-dist(b)})}
@@ -1428,7 +1429,7 @@ function svRender(){var o=SV.o,n=Math.max(1,o.lv||1),L=svList(),i=L.indexOf(o);
   row.appendChild(h("div",{"class":"lh"},[tag(o,l),h("button",{type:"button","aria-pressed":on?"true":"false",text:on?"Nível "+l+": bipando aqui":"Nível "+l+": tocar para bipar aqui"})]));
   var bx=h("div",{"class":"bxs"});
   if(!arr.length)bx.appendChild(h("div",{"class":"emp",text:"vazio ou ainda não mapeado"}));
-  arr.forEach(function(t){var p=VMc.pp(t),q=VMc.ql(p);var b=h("button",{"class":"bx"+(SV.fresh===t&&on?" new":""),type:"button",onclick:function(ev){ev.stopPropagation();svEdit(o,l,t)}},[p.nome,(p.cod||q)?h("small",{text:[p.cod?"cód. "+p.cod:"",q].filter(Boolean).join(" · ")}):null]);bx.appendChild(b)});
+  arr.forEach(function(t){var p=VMc.pp(t),q=VMc.ql(p);var b=h("button",{"class":"bx"+(SV.fresh===t&&on?" new":""),type:"button",onclick:function(ev){ev.stopPropagation();svEdit(o,l,t)}},[p.nome,(p.cod||q)?h("small",{text:[p.cod?"cód. "+p.cod:"",q,omieTx(p.cod)].filter(Boolean).join(" · ")}):null]);bx.appendChild(b)});
   row.appendChild(bx);rk.appendChild(row)})(l);
  rk.appendChild(h("div",{"class":"rackft"}));SV.rack.replaceChildren(rk);SV.fresh=null;
  SV.nav.replaceChildren(h("button",{"class":"btn",type:"button",text:"‹ Estante anterior",onclick:function(){svGo(-1)}}),h("button",{"class":"btn",type:"button",text:"Próxima estante ›",onclick:function(){svGo(1)}}))}
@@ -1494,6 +1495,7 @@ function renderRoute(){var out=$("rtOut");out.replaceChildren();var d=routeData(
  if(tot&&dn===tot){var fin=h("div",{"class":"done-banner"},[h("div",{text:"Rota concluída. "+d.ords.length+" pedidos separados."}),h("button",{"class":"btn sm",type:"button",style:"margin-top:8px;background:#fff;color:#16181A;border-color:#fff",text:"Voltar à fila",onclick:function(){Q.orders.forEach(function(o){o.sel=false});qsave();go("Queue")}})]);out.appendChild(fin)}
  var shMap={};keys.forEach(function(k){var o=d.gr[k].m.o;shMap[o.id]=o});
  var shs=order(Object.keys(shMap).map(function(i){return shMap[i]}));
+ if(shs.length&&dn<tot)out.appendChild(h("button",{"class":"btn pri",type:"button",style:"width:100%;min-height:64px;margin:8px 0",text:"Me guiar pelo depósito",onclick:function(){if(window.VGuia)window.VGuia.open(window.VApp.route())}}));
  if(shs.length){out.appendChild(h("details",{"class":"mapdet"},[h("summary",{text:"Ver caminho no mapa"}),entMap({hl:shs.map(function(o){return o.id}),stops:shs})]))}
  shs.forEach(function(o,gi){var g=h("div",{"class":"grp"});
   g.appendChild(h("div",{"class":"gh"},[h("span",{"class":"stop",text:gi+1}),h("div",null,[h("div",{"class":"gt",text:o.n}),h("div",{"class":"gs",text:metros(o)})])]));
@@ -1646,6 +1648,10 @@ $("bImpP").onclick=function(){var ls=$("impTxt").value.split("\n").map(function(
   if(o.prod[lv-1].indexOf(tx)<0)o.prod[lv-1].push(tx);ok++});
  VMc.save();VMc.show();$("impMsg").textContent=ok+" produtos importados."+(bad.length?" "+bad.length+" linhas não entraram, confira o formato: "+bad.slice(0,3).join(" / "):"");if(ok)$("impTxt").value=bad.join("\n")};
 $("bExpP").onclick=function(){var rows=["estante;nivel;produto;caixas;unidades_por_caixa;codigo;soltas"];items().forEach(function(x){var p=x.p;rows.push([x.o.n,x.l,p.nome,p.cx==null?"":p.cx,p.upc==null?"":p.upc,p.cod,p.sol==null?"":p.sol].join(";"))});$("impTxt").value=rows.join("\n");$("impMsg").textContent=(rows.length-1)+" linhas. Copie e cole numa planilha."};
+/* ponte para os modulos (guia.js, estoque.js) */
+window.vmShelf=window.vmShelf||function(o,l,c){svOpen(o,l,c)};
+window.VApp={h:h,sv:sv,GATE:GATE,S:S,short:short,go:go,
+ route:function(){var d=routeData(),o=[];Object.keys(d.gr).forEach(function(k){var g=d.gr[k];o.push({o:g.m.o,l:g.m.l,nome:VMc.pp(g.m.t).nome,cod:VMc.pp(g.m.t).cod,qtd:g.refs.reduce(function(a,r){return a+(r.it.ok?0:(+r.it.qtd||0))},0),done:function(){g.refs.forEach(function(r){r.it.ok=true;r.it.falta=0});qsave()}})});o=o.filter(function(x){return x.qtd>0});var sh={};o.forEach(function(x){sh[x.o.id]=x.o});var ord=order(Object.keys(sh).map(function(i){return sh[i]})).map(function(x){return x.id});return o.sort(function(a,b){return ord.indexOf(a.o.id)-ord.indexOf(b.o.id)||b.l-a.l})}};
 uiInit();
 })();
 </script>
@@ -2123,4 +2129,6 @@ window.addEventListener("resize",fit);window.addEventListener("orientationchange
 if(window.visualViewport)window.visualViewport.addEventListener("resize",fit);
 document.addEventListener("click",later,true);window.addEventListener("load",function(){fit();setTimeout(fit,400)});
 setTimeout(fit,100)})();
-</script></body></html>
+</script><script src="estoque.js" defer></script>
+<script src="guia.js" defer></script>
+</body></html>
