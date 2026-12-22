@@ -1275,7 +1275,7 @@ function photoBox(onPick,onText){var wrap=h("div",{"class":"foto"}),inp=h("input
    ocrImg(f,function(c){if(!c){msg.textContent="Não consegui abrir essa foto.";return}
     function ocr(){msg.textContent=OCR.w?"Lendo a foto...":"Primeira vez: baixando o leitor de texto (uns 4 MB). Depois funciona sem internet.";OCR.say=function(t){msg.textContent=t};
      ocrWorker().then(function(w){return w.recognize(c)}).then(function(r){var t=(r&&r.data&&r.data.text)||"";show(ocrCands(t),t,"")},function(e){try{console.error(e)}catch(x){}msg.textContent=(navigator.onLine===false?"Sem internet para baixar o leitor de texto. Conecte uma vez e tente de novo.":"Não consegui ler a foto. Tente de novo com mais luz.")})}
-    if(window.BarcodeDetector){try{new window.BarcodeDetector({formats:["ean_13","ean_8","upc_a","code_128","code_39"]}).detect(c).then(function(b){var v=b&&b[0]&&b[0].rawValue,l=v?catFind(v,4):[];if(l.length)show(l,v,"Li o código de barras "+v);else ocr()},ocr);return}catch(e){}}
+    if(window.BarcodeDetector){try{new window.BarcodeDetector({formats:["ean_13","ean_8","upc_a","code_128","code_39","itf"]}).detect(c).then(function(b){var v=melhor(lidos(b)),k=v?scanLook(v):{list:[]},l=k.one?[k.one]:k.list;if(l.length)show(l,v,"Li o código de barras "+v);else ocr()},ocr);return}catch(e){}}
     ocr()})})};
  wrap.appendChild(h("div",{"class":"btns"},[btnS,btn,inp]));wrap.appendChild(msg);wrap.appendChild(res);return wrap}
 (function(){var q=$("q");if(!q||!q.parentNode)return;
@@ -1341,25 +1341,33 @@ function beep(ok){try{var C=window.AudioContext||window.webkitAudioContext;if(!C
 function camStart(box,onCode){var v=document.createElement("video"),fr=h("div",{"class":"scfr"}),msg=h("div",{"class":"svst",text:"Abrindo a câmera..."}),cb=h("div",{"class":"svcb"});
  v.setAttribute("playsinline","");v.setAttribute("muted","");v.muted=true;v.autoplay=true;
  box.replaceChildren(v,fr,msg,cb);beep(null);
- var api={pause:false},stream=null,timer=0,det=null,zr=null,cv=document.createElement("canvas"),busy=false,dead=false;
+ var api={pause:false},stream=null,timer=0,det=null,zr=null,cv=document.createElement("canvas"),busy=false,dead=false,meu="";
  function say(t){msg.textContent=t}
  api.stop=function(){dead=true;clearTimeout(timer);if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;v.srcObject=null};
  function hit(code){code=String(code||"").trim();if(!code)return;if(/^\d+$/.test(code)&&code.length%2===0&&code.length!==8&&code.length<20&&!gtinOk(code)&&!scanLook(code).one)return; /* leitura cortada de codigo de caixa */var now=Date.now();
-  if(code===SC.last&&now-SC.lastT<2500){SC.lastT=now;return}
+  if(code===SC.last&&now-SC.lastT<(meu===code?2500:1200)){if(meu===code)SC.lastT=now;return} /* camera reaberta: o mesmo codigo volta a valer */
+  meu=code;
   SC.last=code;SC.lastT=now;try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}
   fr.classList.add("hit");setTimeout(function(){fr.classList.remove("hit")},350);onCode(code)}
- function zx(){var w=v.videoWidth,hh=v.videoHeight;if(!w||!zr)return null;var cw=Math.round(w*.92),ch=Math.round(hh*.6),s=Math.min(1,1000/cw);
-  cv.width=Math.round(cw*s);cv.height=Math.round(ch*s);var g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(v,(w-cw)/2,(hh-ch)/2,cw,ch,0,0,cv.width,cv.height);
+ /* conhecido entra na hora; desconhecido espera um pouco, para dar chance ao codigo certo da mesma etiqueta */
+ var pd=null,ja={},fx=0;
+ function conhece(c){if(c in ja)return ja[c];var r=sabe(c);if(CAT.d)ja[c]=r;return r}
+ function vistos(l){var now=Date.now(),k=l.filter(conhece)[0];if(k){pd=null;hit(k);return}
+  var c=l.filter(function(x){return gtinOk(gtinDe(x))})[0]||l[0],g=gtinOk(gtinDe(c));if(pd&&now-pd.u>1200)pd=null;
+  if(!pd)pd={c:c,g:g,t:now};else if(g||!pd.g){pd.c=c;pd.g=g}pd.u=now;
+  if(now-pd.t>=(pd.g?500:1500)){c=pd.c;pd=null;hit(c)}}
+ function zx(){var w=v.videoWidth,hh=v.videoHeight;if(!w||!zr)return null;fx=(fx+1)%4;var cw=Math.round(w*.92),ch=Math.round(hh*(fx%2?.6:.32)),y0=fx%2?(hh-ch)/2:fx?hh*.18:hh*.5,s=Math.min(1,1200/cw); /* alterna o quadro inteiro com a metade de cima e a de baixo */
+  cv.width=Math.round(cw*s);cv.height=Math.round(ch*s);var g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(v,(w-cw)/2,y0,cw,ch,0,0,cv.width,cv.height);
   var Z=window.ZXing;try{var r=zr.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv))));return r&&r.getText()}catch(e){return null}finally{try{zr.reset()}catch(e){}}}
  function tick(){if(dead)return;if(api.pause||busy||v.readyState<2){timer=setTimeout(tick,150);return}busy=true;
-  var p=det?det.detect(v).then(function(b){return b&&b[0]&&b[0].rawValue}):Promise.resolve(zx());
-  p.then(function(c){busy=false;if(c)hit(c);timer=setTimeout(tick,c?300:110)},function(){busy=false;timer=setTimeout(tick,250)})}
+  var p=det?det.detect(v).then(lidos):Promise.resolve(zx()).then(function(c){return c?[c]:[]});
+  p.then(function(l){busy=false;if(dead)return;if(l.length)vistos(l);timer=setTimeout(tick,l.length&&!pd?300:110)},function(){busy=false;timer=setTimeout(tick,250)})}
  var ready=(window.BarcodeDetector&&window.BarcodeDetector.getSupportedFormats?window.BarcodeDetector.getSupportedFormats():Promise.resolve([])).then(function(f){
   var want=["ean_13","ean_8","upc_a","code_128","code_39","itf"].filter(function(x){return f.indexOf(x)>=0});if(want.indexOf("ean_13")>=0&&want.indexOf("code_39")>=0){det=new window.BarcodeDetector({formats:want});return}throw new Error("nobd")}).catch(function(){
   return zxLoad().then(function(Z){zr=new Z.MultiFormatReader();var hm=new Map();
    hm.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.ITF]);hm.set(Z.DecodeHintType.TRY_HARDER,true);zr.setHints(hm)})});
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say("Este navegador não libera a câmera. Digite o código abaixo.");return api}
- navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(s){
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(function(s){
   if(dead){s.getTracks().forEach(function(t){t.stop()});return}stream=s;v.srcObject=s;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
   var tr=s.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};
   if(cap.torch){var tb=h("button",{type:"button","aria-pressed":"false",text:"Lanterna",onclick:function(){var on=tb.getAttribute("aria-pressed")!=="true";tr.applyConstraints({advanced:[{torch:on}]}).then(function(){tb.setAttribute("aria-pressed",on?"true":"false")},function(){})}});cb.appendChild(tb)}
@@ -1386,10 +1394,19 @@ function c39(txt){var s="*"+String(txt).toUpperCase()+"*",x=10,W=3,bars=[];
 function gtinOk(d){if(!/^(\d{8}|\d{12,14})$/.test(d))return false;for(var i=0,s=0;i<d.length-1;i++)s+=+d[d.length-2-i]*(i%2?1:3);return (10-s%10)%10===+d[d.length-1]}
 function gtinDe(c){c=String(c||"").replace(/[^0-9A-Za-z()\]]/g,"").replace(/^\][A-Za-z]\d/,"");var m=/^\(?0[12]\)?(\d{14})/.exec(c);if(m&&gtinOk(m[1]))return m[1];return gtinOk(c)?c:""}
 function miolo(c){var d=gtinDe(c);return d.length<12?"":("00"+d).slice(-14).slice(1,13)}
+/* codigos que as lojas publicam e o Omie nao tem: [ean,nome,[codigos do Omie],certo] */
+var WEB={};try{fetch("eans-web.json").then(function(r){return r.ok?r.json():[]}).then(function(l){l.forEach(function(x){WEB[miolo(x[0])]=x})}).catch(function(){})}catch(e){}
 function scanLook(code){var g=gtinDe(code),a=an(g||code),L=CAT.d||[],mi=miolo(code);
  var ex=L.filter(function(p){var e=an(p.e);return a&&((e&&(e===a||e==="0"+a||"0"+e===a))||(p.c&&an(p.c)===a))});
  if(!ex.length&&mi)ex=L.filter(function(p){return miolo(p.e)===mi||miolo(p.c)===mi});
- return ex.length?{one:ex.length===1?ex[0]:null,list:ex}:{one:null,list:a.length>=3?catFind(code,4):[]}}
+ if(!ex.length&&!g&&a.length>=10){var mx=0;L.forEach(function(p){var c=an(p.c);if(c.length>=9&&/[a-z]/i.test(c)&&a.indexOf(c)===0&&c.length>=mx){if(c.length>mx)ex=[];mx=c.length;ex.push(p)}})} /* codigo do produto seguido do lote */
+ if(ex.length)return{one:ex.length===1?ex[0]:null,list:ex};
+ var w=mi&&WEB[mi];if(w){var s=L.filter(function(p){return w[2].indexOf(p.c)>=0});return{one:w[3]&&s.length===1?s[0]:null,list:s.length?s:catFind(w[1],4),web:w[1]}}
+ return{one:null,list:a.length>=3?catFind(code,4):[]}}
+/* a etiqueta pode ter varios codigos (produto, lote, quantidade): fica com o que o app conhece, depois com um codigo de produto valido */
+function sabe(c){return !!(locFrom(c)||scanLook(c).one||(window.VSabe&&window.VSabe(c)))}
+function melhor(l){return l.filter(sabe)[0]||l.filter(function(c){return gtinOk(gtinDe(c))})[0]||l[0]||""}
+function lidos(b){return(b||[]).map(function(x){return String(x.rawValue||"").trim()}).filter(Boolean)}
 function whereIs(p,code){var ks=[p&&p.c,code,p&&p.e].map(an).filter(function(k){return k.length>=5}),out=[];
  items().forEach(function(x){var c=an(VMc.pp(x.t).cod);if(c&&ks.indexOf(c)>=0)out.push(x)});return out}
 function lvAdd(o,l,t,at){if(!o.prod)o.prod=[];while(o.prod.length<l)o.prod.push([]);if(!o.prod[l-1])o.prod[l-1]=[];var a=o.prod[l-1];

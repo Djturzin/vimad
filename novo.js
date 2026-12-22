@@ -267,10 +267,11 @@
   function esquece(c) { var a = alias(); delete a[chaveC(c)]; delete a[A.an(c)]; delete a[c]; try { localStorage.setItem(ALI, JSON.stringify(a)); } catch (e) {} aviso("Código esquecido."); }
   function doCodigo(c) {
     var z = alias(), a = z[chaveC(c)] || z[A.an(c)], L = A.catAll();
-    var r = A.scanLook(c); if (r.one) return { p: r.one, l: [] };
+    var r = A.scanLook(c); if (r.one && !r.web) return { p: r.one, l: [] };
     if (a) { var f = L.filter(function (p) { return p.c === a || p.d === a; })[0]; if (f) return { p: f, l: [] }; }
-    return { p: r.one, l: r.list };
+    return { p: r.one, l: r.list, web: r.web };
   }
+  window.VSabe = function (c) { return !!doCodigo(c).p; };
   function lugares(p) {
     var w = A.whereIs(p, p.c); if (w.length) return w;
     var m = A.matchItem({ cod: p.c, sku: "", nome: p.d }); return m ? [m] : [];
@@ -547,9 +548,9 @@
       A.catLoad(function () {
         var x = A.locFrom(c); if (x) { ir("estante", { o: x.o, l: x.l }); return; }
         var r = doCodigo(c); delete i.dataset.novo; if (r.p) { pega(r.p); return; }
-        if (r.l && r.l.length) { i.dataset.novo = c; mostra(r.l, "Qual destes é o " + c + "? Toque no certo e o app lembra. Se não for nenhum, digite o nome acima."); return; }
+        if (r.l && r.l.length) { i.dataset.novo = c; mostra(r.l, (r.web ? "Nas lojas, o " + c + " é: " + r.web + ". Qual destes é ele no seu cadastro?" : "Qual destes é o " + c + "?") + " Toque no certo e o app lembra. Se não for nenhum, digite o nome acima."); return; }
         anota(c); i.dataset.novo = c;
-        out.replaceChildren(h("p", { "class": "n-al", text: "O código " + c + " não está no cadastro do Omie. Digite o nome do produto acima e toque nele: o app aprende esse código." })); i.focus();
+        out.replaceChildren(h("p", { "class": "n-al", text: "O código " + c + " não está no cadastro do Omie. " + (r.web ? "Nas lojas, ele é: " + r.web + ". " : "") + "Digite o nome do produto acima e toque nele: o app aprende esse código." })); i.focus();
       });
     }
     var ped = pega; pega = function (p) { if (i.dataset.novo) { var a = alias(); a[chaveC(i.dataset.novo)] = p.c || p.d; try { localStorage.setItem(ALI, JSON.stringify(a)); } catch (e) {} var cn = i.dataset.novo; anota(cn, true); delete i.dataset.novo; ped(p); aviso("Código aprendido para este produto.", function () { esquece(cn); }); return; } ped(p); };
