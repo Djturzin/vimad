@@ -224,5 +224,5 @@
     document.body.appendChild(el); document.documentElement.style.overflow = "hidden";
     parada();
   }
-  window.VGuia = { open: abrir, close: fechar, _caminho: caminho };
+  window.VGuia = { open: abrir, close: fechar, _caminho: caminho, _ang: ang, _giro: giro, _frase: frase };
 })();

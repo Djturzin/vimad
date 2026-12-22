@@ -1651,7 +1651,7 @@ $("bImpP").onclick=function(){var ls=$("impTxt").value.split("\n").map(function(
 $("bExpP").onclick=function(){var rows=["estante;nivel;produto;caixas;unidades_por_caixa;codigo;soltas"];items().forEach(function(x){var p=x.p;rows.push([x.o.n,x.l,p.nome,p.cx==null?"":p.cx,p.upc==null?"":p.upc,p.cod,p.sol==null?"":p.sol].join(";"))});$("impTxt").value=rows.join("\n");$("impMsg").textContent=(rows.length-1)+" linhas. Copie e cole numa planilha."};
 /* ponte para os modulos (guia.js, estoque.js) */
 window.vmShelf=window.vmShelf||function(o,l,c){svOpen(o,l,c)};
-window.VApp={nv:nv,h:h,sv:sv,GATE:GATE,S:S,short:short,go:go,
+window.VApp={nv:nv,items:items,find:find,matchItem:matchItem,an:an,catLoad:catLoad,catAll:function(){return CAT.d||[]},catFind:catFind,scanLook:scanLook,whereIs:whereIs,locFrom:locFrom,camStart:camStart,beep:beep,photoBox:photoBox,orders:function(){return Q.orders},clear:function(){Q.orders=[];qsave()},qsave:qsave,diaOff:diaOff,isNF:isNF,routeData:routeData,order:order,printDay:printDay,printLabels:printLabels,locs:locs,h:h,sv:sv,GATE:GATE,S:S,short:short,go:go,
  route:function(){var d=routeData(),o=[];Object.keys(d.gr).forEach(function(k){var g=d.gr[k];o.push({o:g.m.o,l:g.m.l,nome:VMc.pp(g.m.t).nome,cod:VMc.pp(g.m.t).cod,qtd:g.refs.reduce(function(a,r){return a+(r.it.ok?0:(+r.it.qtd||0))},0),done:function(){g.refs.forEach(function(r){r.it.ok=true;r.it.falta=0});qsave()}})});o=o.filter(function(x){return x.qtd>0});var sh={};o.forEach(function(x){sh[x.o.id]=x.o});var ord=order(Object.keys(sh).map(function(i){return sh[i]})).map(function(x){return x.id});return o.sort(function(a,b){return ord.indexOf(a.o.id)-ord.indexOf(b.o.id)||b.l-a.l})}};
 uiInit();
 })();
@@ -2133,4 +2133,5 @@ setTimeout(fit,100)})();
 </script><script src="estoque.js" defer></script>
 <script src="guia.js" defer></script>
 <script src="numerar.js" defer></script>
+<script src="novo.js" defer></script>
 </body></html>
