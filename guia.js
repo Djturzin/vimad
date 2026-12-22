@@ -191,9 +191,9 @@
     anima(de, p[k], G.head, head);
     G.head = head; G.ult = p[k];
     G.titulo.replaceChildren(document.createTextNode(t.nome || o.n));
-    G.titulo.appendChild(h("small", { text: (G.t.length > 1 ? "Parada " + (G.i + 1) + " de " + G.t.length + " · " : "") + o.n + (t.l ? ", nível " + t.l : "") + (t.qtd ? " · pegar " + t.qtd : "") }));
+    G.titulo.appendChild(h("small", { text: (G.t.length > 1 ? "Parada " + (G.i + 1) + " de " + G.t.length + " · " : "") + o.n + (t.l ? ", nível " + (A.nv ? A.nv(o, t.l) : t.l) : "") + (t.qtd ? " · pegar " + t.qtd : "") }));
     var tx;
-    if (fim) tx = "Você está na frente da " + o.n + "." + (t.l ? " Procure no nível " + t.l + " (o 1 é o de baixo)." : "");
+    if (fim) tx = "Você está na frente da " + o.n + "." + (t.l ? " Procure no nível " + (A.nv ? A.nv(o, t.l) : t.l) + " (contando de baixo)." : "");
     else {
       var ant = k ? ang(p[k - 1], p[k]) : 0;
       tx = frase(giro(ant, head), Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]));

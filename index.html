@@ -886,7 +886,8 @@ function find(q){var ws=toks(q);if(!ws.length)return[];var all=items();
  function run(w){return w.length?all.filter(function(it){return w.every(function(x){return it.n.indexOf(x)>=0})}):[]}
  var r=run(ws);if(!r.length)r=run(ws.filter(function(w){return w.length>=3&&!/^\d+x?$|^x\d+$/.test(w)}));
  return r.sort(function(a,b){return dist(a.o)-dist(b.o)||b.l-a.l})}
-function tag(o,l){return h("span",{class:"tag",text:short(o)+(l?"-"+l:"")})}
+function nv(o,l){return /^[FT]C?\d+$/.test(o.tg||"")&&l<=26?String.fromCharCode(64+ +l):l}
+function tag(o,l){return h("span",{class:"tag",text:short(o)+(l?"-"+nv(o,l):"")})}
 function metros(o){return "≈ "+Math.round(dist(o))+" m do portão"}
 function qs(t){var l=VMc.ql(VMc.pp(t));return l?", "+l:""}
 function pillsP(t){var p=VMc.pp(t),a=[],l=VMc.ql(p);if(p.cod)a.push(h("span",{"class":"pill",text:"Cód. "+p.cod}));if(l)a.push(h("span",{"class":"pill",text:l}));return a}
@@ -937,7 +938,7 @@ function entMap(opt){opt=opt||{};var y0=15;(opt.stops||[]).forEach(function(o){y
 function elev(o,hlL,hlT){var n=Math.max(1,o.lv||1),box=h("div",{"class":"elev"});
  for(var l=n;l>=1;l--){var arr=(o.prod&&o.prod[l-1])||[];
   var ch=arr.length?arr.map(function(t){return h("span",{"class":"chip"+(l===hlL&&t===hlT?" hit":""),text:VMc.ct(t)})}):[h("span",{"class":"chip none",text:"vazio ou ainda não mapeado"})];
-  box.appendChild(h("div",{"class":"lv"+(l===hlL?" on":"")},[h("span",{"class":"rail",text:"N"+l}),h("div",{"class":"chips"},ch)]))}
+  box.appendChild(h("div",{"class":"lv"+(l===hlL?" on":"")},[h("span",{"class":"rail",text:/^[FT]C?\d+$/.test(o.tg||"")?nv(o,l):"N"+l}),h("div",{"class":"chips"},ch)]))}
  return box}
 
 /* estado de Achar */
@@ -1421,7 +1422,7 @@ function svRender(){var o=SV.o,n=Math.max(1,o.lv||1),L=svList(),i=L.indexOf(o);
  SV.hd.replaceChildren(h("button",{"class":"ib",type:"button","aria-label":"Sair da estante",text:"×",onclick:function(){svClose()}}),tag(o),
   h("div",{"class":"nm"},[o.n,h("small",{text:metros(o)+(L.length>1?" · "+(i+1)+" de "+L.length:"")})]),
   h("button",{"class":"ib",type:"button","aria-label":"Estante anterior",text:"‹",onclick:function(){svGo(-1)}}),h("button",{"class":"ib",type:"button","aria-label":"Próxima estante",text:"›",onclick:function(){svGo(1)}}));
- var lvb=h("div",{"class":"svlv",role:"group","aria-label":"Trocar de nível"});for(var k=1;k<=n;k++)(function(k){lvb.appendChild(h("button",{type:"button","aria-pressed":k===SV.l?"true":"false","aria-label":"Nível "+k,text:"N"+k,onclick:function(){if(SV.l===k)return;SV.l=k;SV.res.replaceChildren();svRender()}}))})(k);
+ var lvb=h("div",{"class":"svlv",role:"group","aria-label":"Trocar de nível"});for(var k=1;k<=n;k++)(function(k){lvb.appendChild(h("button",{type:"button","aria-pressed":k===SV.l?"true":"false","aria-label":"Nível "+k,text:/^[FT]C?\d+$/.test(o.tg||"")?nv(o,k):"N"+k,onclick:function(){if(SV.l===k)return;SV.l=k;SV.res.replaceChildren();svRender()}}))})(k);
  SV.tg.replaceChildren(h("div",{"class":"svtl"},[h("span",{text:"Bipando em"}),tag(o,SV.l),h("span",{text:SV.n?SV.n+(SV.n===1?" bipado":" bipados"):"nível "+SV.l})]),lvb);
  var rk=h("div",{"class":"rack",role:"group","aria-label":"Frente da estante "+short(o)});
  for(var l=n;l>=1;l--)(function(l){var arr=(o.prod&&o.prod[l-1])||[],on=l===SV.l;
@@ -1553,13 +1554,13 @@ function renderMapear(){var box=$("mpOut");box.replaceChildren();var L=levelsInf
    var sv2=h("button",{"class":"btn pri sm",type:"button",text:"Salvar produtos",onclick:function(){var c=bulkAdd(o,l,ta.value);ta.value="";$("mpMsg").textContent=c+" produtos salvos em "+o.n+", nível "+l+".";renderMapear()}});
    fm.appendChild(catBulk(ta));fm.appendChild(ta);fm.appendChild(sv2);
    var add=h("button",{"class":"btn sm",type:"button",text:"Adicionar",onclick:function(){fm.hidden=!fm.hidden}});
-   det.appendChild(h("div",{"class":"lvr"},[h("span",{"class":"rail",text:"N"+l}),h("span",{"class":"lc",text:cnt?cnt+" produtos":"vazio"}),h("label",{"class":"fo"},[cb,"Foto"]),h("button",{"class":"btn pri sm",type:"button",text:"Bipar",onclick:function(){svOpen(o,l,true)}}),add]));det.appendChild(fm)})(l);
+   det.appendChild(h("div",{"class":"lvr"},[h("span",{"class":"rail",text:/^[FT]C?\d+$/.test(o.tg||"")?nv(o,l):"N"+l}),h("span",{"class":"lc",text:cnt?cnt+" produtos":"vazio"}),h("label",{"class":"fo"},[cb,"Foto"]),h("button",{"class":"btn pri sm",type:"button",text:"Bipar",onclick:function(){svOpen(o,l,true)}}),add]));det.appendChild(fm)})(l);
   box.appendChild(det)});
  /* etiquetas e mapa */
  box.appendChild(h("h2",{text:"Etiquetas e planta"}));
  box.appendChild(h("div",{"class":"btns"},[h("button",{"class":"btn pri",type:"button",text:"Imprimir etiquetas das estantes",onclick:printLabels}),h("button",{"class":"btn",type:"button",text:"Ajustar na planta",onclick:function(){go("Map")}})]))}
 function printLabels(){var ls=locs().filter(function(o){return o.t==="estante"}),lb=$("labels");lb.replaceChildren();
- ls.forEach(function(o){var n=Math.max(1,o.lv||1);for(var l=n;l>=1;l--)lb.appendChild(h("div",{"class":"lab"},[h("div",{"class":"la",text:short(o)+"-"+l}),h("div",{"class":"lb",text:o.n.replace(/\s*\(.*\)/,"")+", nível "+l}),c39(locCode(o,l)),h("div",{"class":"lbt",text:locCode(o,l)})]))});
+ ls.forEach(function(o){var n=Math.max(1,o.lv||1);for(var l=n;l>=1;l--)lb.appendChild(h("div",{"class":"lab"},[h("div",{"class":"la",text:short(o)+"-"+nv(o,l)}),h("div",{"class":"lb",text:o.n.replace(/\s*\(.*\)/,"")+", nível "+nv(o,l)}),c39(locCode(o,l)),h("div",{"class":"lbt",text:locCode(o,l)})]))});
  lb.hidden=false;setTimeout(function(){window.print();lb.hidden=true},50)}
 
 /* navegação */
@@ -1650,7 +1651,7 @@ $("bImpP").onclick=function(){var ls=$("impTxt").value.split("\n").map(function(
 $("bExpP").onclick=function(){var rows=["estante;nivel;produto;caixas;unidades_por_caixa;codigo;soltas"];items().forEach(function(x){var p=x.p;rows.push([x.o.n,x.l,p.nome,p.cx==null?"":p.cx,p.upc==null?"":p.upc,p.cod,p.sol==null?"":p.sol].join(";"))});$("impTxt").value=rows.join("\n");$("impMsg").textContent=(rows.length-1)+" linhas. Copie e cole numa planilha."};
 /* ponte para os modulos (guia.js, estoque.js) */
 window.vmShelf=window.vmShelf||function(o,l,c){svOpen(o,l,c)};
-window.VApp={h:h,sv:sv,GATE:GATE,S:S,short:short,go:go,
+window.VApp={nv:nv,h:h,sv:sv,GATE:GATE,S:S,short:short,go:go,
  route:function(){var d=routeData(),o=[];Object.keys(d.gr).forEach(function(k){var g=d.gr[k];o.push({o:g.m.o,l:g.m.l,nome:VMc.pp(g.m.t).nome,cod:VMc.pp(g.m.t).cod,qtd:g.refs.reduce(function(a,r){return a+(r.it.ok?0:(+r.it.qtd||0))},0),done:function(){g.refs.forEach(function(r){r.it.ok=true;r.it.falta=0});qsave()}})});o=o.filter(function(x){return x.qtd>0});var sh={};o.forEach(function(x){sh[x.o.id]=x.o});var ord=order(Object.keys(sh).map(function(i){return sh[i]})).map(function(x){return x.id});return o.sort(function(a,b){return ord.indexOf(a.o.id)-ord.indexOf(b.o.id)||b.l-a.l})}};
 uiInit();
 })();
@@ -2131,4 +2132,5 @@ document.addEventListener("click",later,true);window.addEventListener("load",fun
 setTimeout(fit,100)})();
 </script><script src="estoque.js" defer></script>
 <script src="guia.js" defer></script>
+<script src="numerar.js" defer></script>
 </body></html>
